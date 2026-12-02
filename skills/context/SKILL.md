@@ -6,7 +6,8 @@ description: Prepare or recover focused task context using scoped retrieval, aut
 # Prepare or recover task context
 
 IN-8/WK-8 are practices, not gates. Prepare evidence and a recoverable handoff within the existing task scope;
-do not implement unrelated changes, install a retrieval service or launch other models.
+do not implement unrelated changes, install a retrieval service or launch other models. Write to
+the user in plain English—never show naked rule IDs.
 
 ## Establish the next decision
 

@@ -6,7 +6,8 @@ description: Discover missing requirements and interaction outcomes, then agree 
 # Specify a change
 
 Agree observable behavior before code; acceptance authors work separately from implementation
-(TS-1, TS-3). Scale the records to the change.
+(TS-1, TS-3). Scale the records to the change. Write to the user in plain English—never show
+naked rule IDs.
 
 **Templates:** Claude Code `${CLAUDE_PLUGIN_ROOT}/templates/`; other agents `../../templates/`
 from this file. Load only the template needed at the chosen size, not the full framework.
@@ -33,16 +34,17 @@ A red-zone change is never small. Ask when size is uncertain. Pure restructuring
 
 ## 2. Discover missing requirements (medium/large)
 
-Reuse facts/answers; ask only consequential unknowns, one question at a time with a suggested
-default. Establish who needs it, today's behavior, problem/desired observable improvement,
-out-of-scope actions, success/error/refusal outcomes, preserved behavior and constraints/
-integrations/data/decisions that change the answer.
-For interactions, walk entry to outcome, relevant empty/loading/error/refusal/recovery states,
-permissions and accessibility. Reuse design conventions. A sketch may settle ambiguity; it
-is a proposal, not agreement or evidence. Use relevant prompts, not a universal checklist.
-Cite factual sources, distinguish proposed assumptions from agreed choices, and ask about
-consequential assumptions. Mark unresolved answers `[NEEDS CLARIFICATION]` (TS-6); resolve
-all marks before planning.
+Reuse facts and answers already supplied; **propose first, clarify exceptions**. When the
+request and existing code/contracts (`IN-5`) make the outcome clear, immediately draft the
+proposed observable criteria, edge/error/refusal outcomes and assumptions in one turn for the
+developer to confirm or edit, rather than interviewing question by question.
+
+Only pause for discovery when consequential unknowns remain (who needs it, out-of-scope
+actions, preserved behavior, permissions, empty/loading/error/recovery states, accessibility
+or constraints that change the design). Group related unknowns in one short list with a
+suggested default each; cite factual sources and separate assumptions from agreed choices.
+A sketch is a proposal, not agreement. Mark unresolved answers `[NEEDS CLARIFICATION]` (TS-6)
+and resolve all marks before planning.
 
 ## 3. Agree criteria
 
@@ -76,10 +78,12 @@ and behavior steps. For dependent changes/handoffs use `plan`: Claude Code
   are allowed. Never edit acceptance tests to fit code; suspected wrong expectations return to
   the developer (TS-4). After green, refactor where useful or note none needed; update public
   contracts (MT-1), retire replaced paths (MT-3) and respect limits (MT-2).
-- **Optional coordination:** follow existing routing records and record the model per role (WK-7);
-  one model in separate contexts is enough. Concurrent writers need separate checkout/resources and exact patch/commit handoffs
-  (WK-6); uncommitted files do not appear in another worktree. Neither plan nor skill launches
-  sessions or grants commit authority.
+- **Optional coordination:** if `docs/model-routing.md` (or a routing section in `AGENTS.md`)
+  exists, name the target tier/model for tests, implementation and review in each handoff, flag
+  any local-only paths, and record the actual model per role (WK-7); one model in separate
+  contexts is always enough. Concurrent writers need separate checkout/resources and exact
+  patch/commit handoffs (WK-6); uncommitted files do not appear in another worktree. Neither
+  plan nor skill launches sessions or grants commit authority.
 - **Evidence back up (`decide`):** once tests pass, mark the spec Built and update evidence for
   exercised ADRs/scenarios with actual scope/results. Accepted ADR text/status stays frozen;
   later evidence goes in its linked record and scenario “Now” records exercised outcomes.

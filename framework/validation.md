@@ -175,13 +175,11 @@ That worked over a full feature, with one finding: the mid-tier test writer hand
 tests with type errors, which led to TS-7 (type-check tests before handover). It was not
 compared against another route, and cost was not measured. That cross-family review catches
 more than same-model review remains a plausible assumption, not a measured result.
-The role/effort/budget policy and adversarial input boundaries are proposed framework design,
-not an empirical claim that model diversity improves correctness. WK-7/MS-5 are conditional
-practices with no scoring gates; single-model separate contexts remain sufficient. Integrity
-checks cover new references/frontmatter/budgets, not actual entitlement, quota telemetry,
-model routing, independent-role effectiveness or cost savings. Single-model, same-family,
-cross-provider and bounded fallback/effort trials remain pending; no model calls or paid
-evaluations were performed, and no automatic orchestrator or account adapter was added.
+The role/effort/budget policy, local-LLM boundaries and cross-host handoffs are promoted to a
+Scored Routing module (`WK-7`) in 0.7 (`MS-5` remains a reported comparison practice), not an
+empirical claim that model diversity improves correctness. Single-model separate contexts stay
+sufficient. Integrity checks cover references/frontmatter/budgets, not entitlement, quota
+telemetry, local-LLM capability or cost savings; multi-provider/local-LLM trials remain open.
 
 ## Context management and debt
 

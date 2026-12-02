@@ -6,7 +6,8 @@ description: Divide agreed work spanning several changes into verifiable increme
 # Plan verifiable increments
 
 **Trial:** written for 0.6; not yet exercised on a real project. Planning does not build,
-launch workers, commit or publish anything. Use existing project records (WK-2).
+launch workers, commit or publish anything. Use existing project records (WK-2). Write to the
+user in plain English—never show naked rule IDs.
 
 **Templates:** Claude Code `${CLAUDE_PLUGIN_ROOT}/templates/plan.md`; other agents
 `../../templates/plan.md` from this file. Extend an existing plan or tracker instead of
@@ -43,8 +44,10 @@ creating a competing backlog. Omit sections that add nothing for this work.
 - Order increments by dependencies and risk. Resolve an uncertain contract or exercise a
   risky boundary early. Label any investigation as such, with a question and exit condition;
   an experiment is not a completed feature. Block dependants on unresolved prerequisites.
-- Name the responsible session/person where known; otherwise say unassigned. State shared
-  contracts and when combined changes must be checked, including the full journey at the end.
+- Name the responsible session/person where known; otherwise say unassigned. When
+  `docs/model-routing.md` exists, note each handoff's target tier/model, local-only data
+  boundaries and actual model used per role (WK-7). State shared contracts and when combined
+  changes must be checked, including the full journey at the end.
 - Each implementation handoff carries criterion IDs, files/revision or patch, independent
   acceptance tests and actual red evidence (TS-3, TS-9); `spec` owns that test-writing flow.
   After implementation, retain green/full-check evidence and fresh-context `review` findings.

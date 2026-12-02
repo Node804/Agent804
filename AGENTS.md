@@ -61,6 +61,7 @@ Skills link only the framework tables and playbooks the check allows, within siz
 - Never name a project, organisation or person the framework was built or trialled on,
   anywhere in the kit: say "a reference project" instead. The check fails on any name listed
   in the git-ignored `private-names.local.md`, one per line.
-- Two plugin manifests: `.claude-plugin/plugin.json` (Claude Code) and the root `plugin.json`
-  (Codex). Change both together; the check fails when they differ.
+- Three plugin manifests: `.claude-plugin/plugin.json` (Claude Code), `plugin.json`
+  (Codex/Grok), and `gemini-extension.json` (Gemini CLI). Keep them in sync; the check fails
+  when they differ.
 - Never commit or push unless asked in chat.

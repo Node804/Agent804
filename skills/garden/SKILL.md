@@ -7,7 +7,8 @@ description: Find instruction files, docs, plans and decisions that no longer ma
 
 Docs go stale the moment code changes, and agents copy whatever patterns exist, good or bad
 (OAI). This pass finds drift and proposes small fixes (MS-2, MS-3). It changes files only when
-the user asks; otherwise it reports.
+the user asks; otherwise it reports. Write to the user in plain English—never show naked rule
+IDs.
 Read the project's records where they exist: `docs/maintainability.md`
 and `docs/security.md` (finding decisions follow SE-6; security evidence goes stale).
 

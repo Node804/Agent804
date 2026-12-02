@@ -105,7 +105,7 @@ class MeasureTest(unittest.TestCase):
 class ReportTest(unittest.TestCase):
     def test_scenario_scope_and_host_filtering(self) -> None:
         scenarios = {"small-fix", "check-adoption", "full-assessment", "resumed-planning", "new-project"}
-        hosts = {"codex", "claude-code", "grok-build", "chatgpt"}
+        hosts = {"codex", "claude-code", "grok-build", "gemini", "chatgpt"}
         for host in sorted(hosts):
             with self.subTest(host=host):
                 report = build_report(ROOT, host=host)

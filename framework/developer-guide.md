@@ -11,8 +11,10 @@ makes a repository permanently compliant. Protections need to hold as the code c
 
 ## Choose a starting point
 
-Install the intact kit using the [README](../README.md#1-install), then open the project in
-your coding agent. Ask for the skill by name, or use your host's plugin command.
+Only the person setting up, auditing or updating a harness needs Agent804 installed
+([README](../README.md#1-install)). Once set up, the repository holds the rules, check
+command and any local playbooks so the next developer needs no external kit. Ask for a skill
+by name, or use your host's plugin command.
 
 | Situation | Begin with | Result |
 |---|---|---|
@@ -35,15 +37,15 @@ Levels are available to understand progress; you do not need to study the ladder
 
 Try: **“Use start to set up this project. It is an internal scheduling tool.”**
 
-Expect a short interview, one question at a time: what you are building, consequences of
-failure, prototype or production, stack, who reviews, AI-facing surfaces and concurrent
-writers. Answers already supplied do not need repeating. You remain responsible for the
-product choices and for having someone able to review the code.
+`start` infers what it can from your brief, proposes one defaults bundle (target, stack tools,
+check command, guardrails) and asks once to confirm or adjust—asking follow-ups only for
+high-risk unknowns such as customer data or external writes. You remain responsible for product
+choices and for having someone able to review the code.
 
-The agent creates a small running application, project instructions, one check command,
-guardrails, CI and the records needed for its first change. It demonstrates that controls
-actually work. The initial destination is Level 2 — Controlled; configured but unexercised
-review or host controls remain explicit gaps, not an earned level.
+For personal exploratory prototypes, `start` builds a fast Minute-1 harness (branch,
+secret guardrails, thin `AGENTS.md`, one check command and a running skeleton) and defers
+heavy governance files until the work carries forward. Production and higher-impact targets
+start at Level 2 — Controlled; unexercised review or host controls remain explicit gaps.
 
 Review the commands and evidence before accepting setup. Bootstrap and local checks should
 be reproducible; a CI file alone does not show a successful CI run. Once setup is ready,
@@ -60,9 +62,14 @@ If you know the gap, be specific: **“Use adopt on this repository. Help me cre
 check command; keep the existing tools and limit today's work to that setup.”**
 
 The adoption workflow starts with what already works. Existing instructions, formatter
-configuration, test runners and CI can satisfy the framework; their names do not need to
-change. It will help you choose missing conventions and implement them, rather than hand
-you a checklist to execute yourself.
+configuration, test runners, plans, ADRs and CI satisfy the framework when they meet the
+properties; their filenames do not need to change, and unused templates stay out of the repo.
+It maps `AGENTS.md` to your real directories with plain-English rules rather than Agent804
+rule IDs or phantom links.
+
+An incremental check runner can exit zero once all configured checks pass—printing explicit
+`UNCOVERED / PENDING` lines for checks not yet adopted—so daily CI keeps running while you
+build up toward Level 1.
 
 You agree one useful increment and what proves it works. That increment can have several
 dependent steps. Your time and change scope determine a stopping point; the target level
@@ -86,10 +93,10 @@ checks and an incomplete result. Do not read that as a green full check or Level
 reviewed maintainability baselines can preserve specific legacy findings while preventing
 new or worsening ones; they cannot excuse test failures or accept security exposure.
 
-At the end, the project has a short continuation record, usually
-`docs/agent804-adoption.md`, or a link in its existing plan. It records decisions made,
-changes and evidence, remaining limits, and where to resume. It is not a second issue tracker.
-Next time, say **“Continue adopt from the project record, with one more small increment.”**
+At the end, record the step in your existing plan or tracker—or `docs/agent804-adoption.md`
+if none exists. Keep it to decisions made, changes, evidence, remaining limits and where to
+resume, rather than a second issue tracker. Next time, say **“Continue adopt from the project
+record, with one more small increment.”**
 
 Run `assess` when a broader view or an updated level would help. Its first recommendation
 should explain one bounded next action; optional follow-ups are possibilities, not a demand
@@ -103,11 +110,12 @@ which can be an existing README section or contract guide. It answers what the a
 without a tour of past changes. History explains how it got there; applicable decisions
 still constrain changes. Adoption can establish one area at a time from inspected sources.
 
-Name the skill in the prompt. That is what loads its procedure. Ask by name, or use the host
-command from the [README install table](../README.md#1-install) (`/agent804:spec` on Claude
-Code). Project instructions also require `spec` when the prompt only describes the outcome.
-They resolve the skill in the current environment, rather than storing a machine-specific
-installation path. An unavailable skill is a setup gap to resolve before implementation.
+Daily work runs from the repository's own `AGENTS.md` and check command—no external kit is
+needed on every workstation. If the maintainer adds Agent804 skills (or copies standalone
+playbooks into `.agents/skills/` or `docs/agents/`), ask by name or use the host command
+(`/agent804:spec` on Claude Code). Project instructions guide the change loop directly:
+size the work, agree criteria, write failing tests in a separate context, build, update the
+current-behavior guide and review in a fresh context.
 
 | Work | Your part | Agent work and evidence |
 |---|---|---|

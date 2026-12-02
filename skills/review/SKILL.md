@@ -8,7 +8,8 @@ description: Review a change (uncommitted work, a branch or a pull request) in a
 A second look from a context that did not write the code (RV-2), aimed where damage is likely
 (RV-3). Report only: never edit, commit or push. Run this in a fresh session or subagent, not
 in the one that wrote the change. If you inherited the author's conversation or conclusions,
-say so in the report: it limits the review.
+say so in the report: it limits the review. Write to the user in plain English—never show naked
+rule IDs.
 
 ## Steps
 
@@ -70,6 +71,8 @@ Findings, most serious first: `path:line`, what breaks, who sees what (a concret
 - what you could not check, and why;
 - what still needs a person: this review is not the human review before merge (RV-1), and it
   never approves a deployment;
+- reviewer model/host (if known) and whether it differs from the author when multi-model
+  routing applies (`WK-7`; cross-model agreement is not human approval);
 - one line listing what was checked and found clean.
 
 If nothing survives verification, say so plainly.

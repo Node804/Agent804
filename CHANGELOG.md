@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.7.0 - Preview candidate (publication pending)
+
+- Make generated harnesses self-contained in the repository (`templates/AGENTS.md`, `start`,
+  `adopt`): downstream developers need no external Agent804 installation to run daily work.
+  Strip Agent804 rule IDs and rigid template paths from `templates/AGENTS.md`, map `adopt` to
+  existing repo directories/trackers, allow incremental partial runners to exit zero while
+  reporting `UNCOVERED / PENDING` checks, and define standalone playbook exports (`.agents/skills/`
+  or `docs/agents/`) with repo-local paths only.
+- Replace `start`'s sequential seven-question setup with batch defaults in one confirmation
+  turn; add a Minute-1 harness target for personal exploratory prototypes (`framework/levels.md`)
+  and a slim Draft `docs/stack-profile.md` option (`framework/profiles/README.md`).
+- Flip `spec` discovery from sequential interviews to drafting observable criteria upfront for
+  clear requests, grouping only genuine consequential unknowns.
+- Add Draft host guidance for Gemini CLI and Antigravity (`framework/agents/gemini.md`) and
+  include `gemini` in `scripts/context_load.py`.
+- Add `framework/profiles/go.md` and `framework/profiles/wpf.md` from reference Go and WPF
+  projects (with standard ecosystem additions marked `†`), plus unexercised starter defaults
+  for TypeScript/Node, Rust, PHP/Laravel and non-Django Python in `framework/profiles/README.md`.
+- Promote the Routing module (`WK-7`) from Trial to Scored (`framework/modules.md`,
+  `framework/rules.md`, `skills/assess/SKILL.md`, keeping `MS-5` as a reported practice),
+  expand `templates/model-routing.md` and `templates/pull_request_template.md` for cloud +
+  local-LLM host surfaces and data boundaries, add multi-model setup/adoption to `start` and
+  `adopt`, and wire routing handoffs into `route`, `spec`, `plan` and `review`.
+- Enforce plain-English user reporting across all 14 skills and `framework/levels.md`: never
+  show naked rule IDs (`TS-3`, `CK-1`, etc.) to users; explain protections and gaps plainly,
+  keeping IDs optional or parenthetical only when audit traceability is needed.
+- Add root `gemini-extension.json` (synced with `.claude-plugin/plugin.json` and
+  `plugin.json` in `scripts/check.py`), `scripts/package_release.py` to build and verify one
+  universal archive across Claude, Codex/ChatGPT, Grok and Gemini, plus `.github/workflows/ci.yml`
+  and `.github/workflows/release.yml` for tag-driven GitHub releases.
+
 ## 0.6.1 - Preview candidate (publication pending)
 
 - Lead onboarding with new-project setup and guided adoption. Developers can begin without

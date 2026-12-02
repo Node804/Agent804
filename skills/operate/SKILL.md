@@ -8,7 +8,8 @@ description: Design or review MCP servers, agent APIs, and embedded model featur
 This is development work: an MCP server, an API or tools agents call, or a model feature
 inside the product. Build it with the same criteria, tests, and human review as any other
 feature. A mistake here is a wrong write at machine speed. Levels are in
-`framework/modules.md` ("Operate"); rules are OP-1 to OP-11.
+`framework/modules.md` ("Operate"); rules are OP-1 to OP-11. Write to the user in plain
+English—never show naked rule IDs.
 
 **Framework files**: in Claude Code, `${CLAUDE_PLUGIN_ROOT}/framework/`; for other agents,
 `../../framework/` from this file.

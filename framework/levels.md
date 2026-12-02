@@ -17,7 +17,9 @@ table below is the sole gate-membership authority. Properties and checks live in
 | 4 | Sustained | Undetected rework, stale guidance and structural decay | Results are measured over time and a scheduled gardening pass produces reviewed fixes or explicit decisions |
 
 Level 0 means no core level earned yet. It is not a practice or a target.
-`start` targets Level 2 before the first feature; `assess` reports the level actually supported.
+`start` targets the project's destination in [How much a project needs](#how-much-a-project-needs)
+(a Minute-1 harness for personal exploratory prototypes; Level 2 — Controlled for production
+or shared work). `assess` reports the level actually supported.
 The levels group protections for adoption, not an instruction to delay decisions or tests
 until Level 2. Work within or above the next level can happen in any useful order.
 
@@ -62,7 +64,8 @@ List unresolved evidence alongside known gaps when both occur. Practice statuses
 gates; they never change the earned level, add requirements or create another aggregate score.
 Individual gate grades determine the earned level, independently of practice-status labels.
 
-An assessment reports:
+An assessment reports in plain English with no rule IDs in chat (add IDs only if the owner
+explicitly requests an audit-ID breakdown):
 
 - **Core: Level 2 — Controlled. Target: Level 3 — Verified.** Give the earned level first,
   then the target and any additional requirements. Never call a project its target level.
@@ -79,11 +82,11 @@ For example, a local personal production tool could report:
 >
 > Progress: tests before code — Partial; architecture checks — Met; decisions — Partial.
 >
-> Top gaps: acceptance tests share the implementation context (TS-3); decisions lack
-> evidence records (DC-2). These block Level 3 even though architecture checks are met.
+> Top gaps: acceptance tests share the implementation context; decisions lack append-only
+> evidence records. These block Level 3 even though architecture checks are met.
 >
-> Next: use a separate acceptance-test context for the next feature (TS-3).
-> Optional follow-up: link decision evidence (DC-2).
+> Next: write acceptance tests in a separate context for the next feature.
+> Optional follow-up: link decision evidence records.
 > Modules: Operate – · Security – · Parallel – (triggers checked and absent).
 
 Counting rules:
@@ -126,13 +129,16 @@ Counting rules:
 
 | | Prototype (will be thrown away) | Production |
 |---|---|---|
-| Breaks nothing important (personal tool) | Level 2, plus acceptance scenarios and decisions for what carries forward | Level 3 |
+| Breaks nothing important (personal tool) | Minute-1 harness (Level 1 check/style, SK-1, GR-1 to GR-4, GR-7), plus scenarios and decisions for what carries forward | Level 3 |
 | Internal business use | Level 2, plus acceptance scenarios and decisions for what carries forward | Level 4 |
 | Customer data, money, safety, or writes into other systems of record | Level 2, plus tests-before-code gates and decisions | Level 4, plus red-zone review (RV-3) |
 
-Acceptance scenarios and decisions for what carries forward means TS-1, TS-6 and DC-1 to DC-3.
-Tests-before-code gates means TS-1 to TS-4, TS-8 and TS-9 where bug fixes apply; decisions
-means DC-1 to DC-3. These additions do not imply Level 3 without its remaining gates.
+Minute-1 harness for personal prototypes keeps setup fast before real code: task branch, secret
+boundary, thin `AGENTS.md`, one check command (style, lint/types, test) and a running skeleton,
+deferring complexity/duplication drills (`MT-2`), `CK-8` CI and governance files until the work
+carries forward. Acceptance scenarios and decisions for what carries forward means TS-1, TS-6
+and DC-1 to DC-3. Tests-before-code gates means TS-1 to TS-4, TS-8 and TS-9 where bug fixes
+apply; decisions means DC-1 to DC-3. These additions do not imply Level 3 without its remaining gates.
 Every disposable prototype retains scenarios and decisions for anything carried into a rebuild.
 
 Writing to another system of record means hard-to-undo external changes: orders, tickets,

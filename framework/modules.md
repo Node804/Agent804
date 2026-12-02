@@ -19,7 +19,7 @@ its interview.
 | [Maintenance](#maintenance) | The framework is adopted onto existing code, or the project carries known debt | MT-4, MT-5 | Trial |
 | [Context](#context) | Work regularly spans several sessions or more than one context window | IN-8, WK-8 | Trial |
 | [Completion automation](#completion-automation) | The developer explicitly opts into automatic agent end-of-turn checks | GR-8 | Trial |
-| [Routing](#routing) | More than one model is used for development, or development model spend is budgeted. A product that calls a model is Operate's concern | WK-7, MS-5 | Trial |
+| [Routing](#routing) | More than one model is used for development, or development model spend is budgeted. A product that calls a model is Operate's concern | WK-7 | Scored |
 
 **Scored** modules retain their own marks, separately from [core levels](levels.md):
 
@@ -47,7 +47,7 @@ to them; it never replaces them.
 One line after the core score, triggered modules first:
 
 ```
-Modules: Operate O1✓ O2✓* O3◐ · Security ◐ · Parallel ✓ · Maintenance (trial) · Routing –
+Modules: Operate O1✓ O2✓* O3◐ · Security ◐ · Parallel ✓ · Routing ✓ · Maintenance (trial)
 ```
 
 A triggered module applies whatever the project's target. For a prototype that will be thrown
@@ -108,11 +108,13 @@ results can be rebuilt from files in the repository, not from chat (WK-8). Guide
 
 ## Routing
 
-Using several models, or paying for them, raises questions one model never does: which role
-gets which model, what it may spend, and whether the cheaper route is actually cheaper once
-rework is counted. Assignments are traceable (WK-7) and comparisons count total cost against
-accepted outcomes (MS-5). One model in separate contexts is always enough. Guide:
-[model-routing.md](model-routing.md); playbook: [`route`](../skills/route/SKILL.md).
+Using several models (cloud providers or local LLMs), or paying for them, raises questions one
+model never does: which role gets which tier and host surface, which code stays local-only,
+and whether a cheaper route holds once rework is counted. Assignments, data boundaries,
+reserves and recorded models are scored (WK-7); cost-vs-outcome comparisons (MS-5) remain a
+reported measurement practice so new setups are not blocked on Day 1. One model in separate
+contexts is always enough. Guide: [model-routing.md](model-routing.md); playbook:
+[`route`](../skills/route/SKILL.md).
 
 ## Completion automation
 
