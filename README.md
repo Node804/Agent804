@@ -51,7 +51,7 @@ To update, replace the folder's contents with the new release (delete the old fi
 so removed ones do not linger), then in Claude Code run `/plugin marketplace update agent804`.
 Host action-permission settings differ; `start` uses the [host recipes](framework/agents/README.md).
 Core GR-4 requires current check evidence and truthful reporting; CI runs independently.
-The 0.6 preview ships no completion adapter or Stop install recipe. Codex automatic
+Since 0.6, the kit ships no completion adapter or Stop install recipe. Codex automatic
 continuation failed despite attempted remedies; the shared Claude/Grok engine also had
 known cache/input/process-bound defects. Those implementations and their adapter fixtures
 are withdrawn, while action-permission settings and historical evidence remain.
@@ -100,7 +100,7 @@ procedure.
 Start from the area's maintained behavior description, reusing an existing README or contract.
 `spec` records added, changed, removed and preserved behavior. Proposals and history stay
 separate from the current page. Source and test references distinguish repository behavior
-from deployed state. This 0.6 workflow is untrialled; see [limits](framework/validation/current-behavior.md).
+from deployed state. This current-behavior workflow is untrialled; see [limits](framework/validation/current-behavior.md).
 
 Restructuring with no behaviour change uses `refactor` instead of steps 1 and 2.
 
@@ -241,9 +241,9 @@ A full profile joins the kit only after real-project use.
 
 | Skill | Does | Evidence |
 |---|---|---|
-| [`assess`](skills/assess/SKILL.md) | Existing project: the score, which modules apply, the gaps with evidence and one next action. Read-only | **Proven** under earlier scoring; 0.5 scoring untrialled |
+| [`assess`](skills/assess/SKILL.md) | Existing project: the score, which modules apply, the gaps with evidence and one next action. Read-only | **Proven** under earlier scoring; 0.7.0 `assess` exercised twice on a reference Go repository |
 | [`adopt`](skills/adopt/SKILL.md) | Existing project: guided creation of missing protections, one implemented increment at a time, with evidence and a resume point | Idea; isolated setup exercise only |
-| [`spec`](skills/spec/SKILL.md) | Discover requirements and interaction outcomes; agree criteria sized to the change, then independent tests first | Used once, in an earlier form; 0.6 discovery additions are ideas |
+| [`spec`](skills/spec/SKILL.md) | Discover requirements and interaction outcomes; agree criteria sized to the change, then independent tests first | Used once, in an earlier form; 0.6 discovery and 0.7 draft-first additions are ideas |
 | [`plan`](skills/plan/SKILL.md) | Larger agreed work: verifiable increments, dependencies, integration checkpoints and resumable handoffs | Idea; Trial workflow |
 | [`decide`](skills/decide/SKILL.md) | ADRs, and the evidence recorded back once a feature is built | Used once, in an earlier form |
 | [`review`](skills/review/SKILL.md) | A fresh-context review from the criteria and the real check output, deepest in red zones | Used once, in an earlier form |
@@ -268,7 +268,7 @@ A full profile joins the kit only after real-project use.
 
 ## Evidence
 
-**Version 0.7.0, preview candidate; publication pending.** Rules still change; see [CHANGELOG.md](CHANGELOG.md)
+**Version 0.7.0, public preview.** Rules still change; see [CHANGELOG.md](CHANGELOG.md)
 and [ROADMAP.md](ROADMAP.md). The reference projects are real line-of-business applications
 built with coding agents; they are not named here.
 
@@ -277,8 +277,9 @@ built with coding agents; they are not named here.
   working from the skill alone: three rounds under 0.2 and two under 0.4. Agents followed it
   without help, and scores converged once ambiguous wording was fixed. Every round also
   produced a list of places the wording made the agent guess; those lists drove most of the
-  changes in 0.3 and 0.4. The cumulative 0.5 levels have not been trialled; earlier scores
-  do not establish them and require fresh reassessment.
+  changes in 0.3 and 0.4. Under 0.7.0, `assess` was exercised twice in Claude Code on a
+  reference Go repository (confirming plain-English output and solo-maintainer review logic);
+  broader 0.5–0.7 reassessment across additional projects remains pending.
 
 **Used once**
 - **The change flow** (`spec`, separate test writing, build, `review`, `decide`) on one real
@@ -301,8 +302,10 @@ built with coding agents; they are not named here.
 - **Plugin install** of `assess` in Claude Code and in Codex (ChatGPT desktop app).
 
 **Fixture-tested**
-- **Kit regressions:** scoring/gate preservation, skill resources, private-name protection,
-  read budgets, rule alignment and modeled context-load calculations. Historical Stop-adapter
+- **Kit regressions and multi-host archive:** scoring/gate preservation, skill resources,
+  three-manifest sync (`plugin.json`, `.claude-plugin/plugin.json`, `gemini-extension.json`),
+  relocated archive verification (`scripts/package_release.py`), private-name protection, read
+  budgets, rule alignment and modeled context-load calculations. Historical Stop-adapter
   fixtures were retired with the withdrawn implementations; they never proved live host parity.
 
 **Unsuccessful field trial**
