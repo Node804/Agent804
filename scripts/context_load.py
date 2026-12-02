@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HOSTS = ("codex", "claude-code", "grok-build", "chatgpt")
+HOSTS = ("codex", "claude-code", "grok-build", "gemini", "chatgpt")
 RULE_ROW = re.compile(r"^\| ([A-Z]{2}-\d+) \|")
 
 

@@ -7,7 +7,8 @@ description: Record architecture decision records (which way, and why) with the 
 
 An ADR records a hard-to-reverse decision: which way, and why (DC-1 to DC-3). A spec applies
 the ADRs to one feature and makes them testable (`spec`). Tests passing make the spec Built
-and may validate a Proposed ADR; an Accepted ADR stays Accepted.
+and may validate a Proposed ADR; an Accepted ADR stays Accepted. Write to the user in plain
+English—never show naked rule IDs.
 
 Some projects also state system-wide qualities as measurable scenarios that ADRs serve. If
 the project has them, read and cite them; adding one is the user's call.

@@ -1,6 +1,6 @@
 # Agent804
 
-![Public Preview · 0.6.1 — Some features and workflows are still being tested across models and agent hosts. Behavior and rules may change.](assets/preview-banner.svg)
+![Public Preview · 0.7.0 — Some features and workflows are still being tested across models and agent hosts. Behavior and rules may change.](assets/preview-banner.svg)
 
 **Build the harness before the app.** A framework and skill set for working with coding
 agents, from Node 804.
@@ -42,7 +42,8 @@ find the templates and tables by relative path, so a skill folder copied on its 
 |---|---|---|
 | **Claude Code** (desktop Code tab, terminal, web, IDE) | `/plugin marketplace add C:/tools/agent804`, then `/plugin install agent804@agent804`. The folder carries its own marketplace file | `/agent804:start` |
 | **Codex** (desktop app, terminal, IDE) | Add the folder as a local plugin (it reads the root `plugin.json`), or link its skills into the project's `.agents/skills/`. Not both | Ask for the skill by name |
-| **Grok Build CLI** | Follow the [Grok recipe](framework/agents/grok-build.md); confirm with `grok inspect --json` that the skills are found | Ask for the skill by name |
+| **Grok Build CLI** | Follow the [Grok recipe](framework/agents/grok-build.md) (reads `plugin.json` or `.claude-plugin/plugin.json` from the unzipped folder) | Ask for the skill by name |
+| **Gemini CLI / Antigravity** | `gemini extensions install https://github.com/Node804/agent804` or install the unzipped folder (reads `gemini-extension.json`); see [Gemini recipe](framework/agents/gemini.md) | Ask for the skill by name |
 | **Cursor and others** | Nothing to install | "Follow `<folder>/skills/start/SKILL.md`" |
 | **ChatGPT or an API chat** | See [chat hosts](framework/agents/chatgpt.md): without tools it can review what you paste, not run the check | — |
 
@@ -63,11 +64,11 @@ After moving the folder, `python scripts/check_skill_resources.py <folder>` conf
 
 ### 2. First run
 
-**New project:** run `start` in an empty folder. It asks seven questions, one at a time
-(what it is, what happens if it breaks, prototype or production, stack, who reviews, whether
-agents will call it, how many write at once). Then it builds a running skeleton with one check command,
-guardrails, CI, risk zones and a first ADR, and proves each control by making it fail once.
-It asks before the first commit.
+**New project:** run `start` in an empty folder. It proposes defaults from your brief in one
+turn (confirming only high-risk unknowns), then builds a fast Minute-1 harness for personal
+prototypes or Level 2 — Controlled for production/shared work (running skeleton, one check
+command, self-contained `AGENTS.md`, guardrails and CI where applicable). It asks before the
+first commit.
 
 **Existing project:** use `adopt` for guided setup, even if you do not know what is missing.
 For a baseline first, use `assess` for a read-only diagnosis, then `adopt` to act on its findings.
@@ -78,10 +79,10 @@ You can begin before earning Level 1; the full findings are not today's mandator
 
 ### 3. Every change
 
-Name the skill in the prompt. That is the reliable way to load its procedure. Ask by name, or
-use the host command in the [install table](#1-install) (`/agent804:spec` on Claude Code).
-Project instructions also require `spec` when it is not named, resolving the current installation
-through available skills or the intact kit. They do not store a machine-specific install path.
+Once set up, the repository carries its own `AGENTS.md`, check command and any exported
+local playbooks so downstream developers need no external Agent804 installation. When the kit
+is available, name the skill in the prompt (`/agent804:spec` on Claude Code) to load the full
+procedure.
 
 1. **`spec`** sizes the change. A small fix gets one or two criteria in the plan; a large one
    gets an interview and a spec. You agree the criteria before any code.
@@ -189,13 +190,13 @@ costs nothing ([modules.md](framework/modules.md)).
 | **Maintenance** (trial) | Adopting the harness onto existing code. Verified refactoring and a debt record that never waives a failing check | Idea |
 | **Context** (trial) | Work spans many sessions. Evidence with a known source and age; state recoverable from the repository, not from chat | Idea |
 | **Completion automation** (trial) | The developer opts into automatic end-of-turn checks. No supplied Codex integration after its failed trial | Historical Claude evidence; Grok live continuation unverified |
-| **Routing** (trial) | Several models or a spend budget. Traceable assignments and cost compared against accepted outcomes | Used once: tiered subagents on one feature |
+| **Routing** | Several models (cloud or local) or a spend budget. Tier/host assignments, local-only data boundaries, reserves and recorded models (`WK-7`; `MS-5` reported) | Used once: tiered subagents on one feature; multi-host/local-LLM additions are ideas |
 
 Trial modules are reported by `assess` without a score; promotion requires sufficient
 successful real-project evidence and review. An attempted run alone is insufficient.
 
 Other guides: [agent hosts](framework/agents/README.md) (Claude Code, Codex, Grok Build,
-ChatGPT and custom hosts, kept separate from language profiles), and
+Gemini CLI / Antigravity, ChatGPT and custom hosts, kept separate from language profiles), and
 [independent roles](framework/model-routing.md#independent-roles) (separate
 contexts write the tests, the code and the review; different models are optional).
 
@@ -209,8 +210,8 @@ high-impact changes get deeper review.
 | [framework/rules.md](framework/rules.md) | Both | Every rule, with an ID and how to grade it |
 | [framework/levels.md](framework/levels.md) | Both | The four cumulative core levels, scoring and project targets |
 | [framework/modules.md](framework/modules.md) | Both | The modules and their triggers, and the Operate levels |
-| [framework/profiles/](framework/profiles/) | Both | The Django profile, and the template `start` fills in for any other stack |
-| [framework/agents/](framework/agents/) | Both | Host recipes: Claude Code, Codex, Grok Build CLI, ChatGPT and custom hosts |
+| [framework/profiles/](framework/profiles/) | Both | Reference profiles (Django, Go, WPF), ecosystem starter defaults, and `_template.md` |
+| [framework/agents/](framework/agents/) | Both | Host recipes: Claude Code, Codex, Grok Build CLI, Gemini CLI / Antigravity, ChatGPT and custom hosts |
 | [framework/worktrees.md](framework/worktrees.md) | Both | Separate checkouts for agents or people writing at the same time |
 | [testing](framework/testing.md), [maintainability](framework/maintainability.md), [security](framework/security.md), [operate](framework/operate.md), [debt](framework/technical-debt.md), [context](framework/context-management.md), [routing](framework/model-routing.md) | People | Why the rules on each topic exist, and their trade-offs |
 | [framework/validation.md](framework/validation.md) | People | The published work the framework was checked against, and where it chose differently |
@@ -227,14 +228,16 @@ Context loads by task: small fixes use `spec` and affected project records; boun
 retrieves relevant rules with their qualifications; full assessment covers the complete core
 and module triggers. Only selected host/stack guidance and applicable playbooks are loaded.
 The check reports skill sizes and explicit reading scenarios. Inspect them separately with
-`python scripts/context_load.py --host codex` (or `claude-code`, `grok-build`, `chatgpt`);
+`python scripts/context_load.py --host codex` (or `claude-code`, `grok-build`, `gemini`, `chatgpt`);
 `--json` provides per-file counts. These are character-based estimates, not live token usage;
 project evidence and conditional additions remain explicit. No aggregate threshold is set.
 
-The kit ships one language profile, Django, because it is the only stack it has been run
-on. For any other stack, `start` writes a Draft profile for the project from the template,
-against the real code. A profile joins the kit once it has been used on a real project; see
-[profiles](framework/profiles/README.md).
+The kit ships three reference profiles—[Django](framework/profiles/django.md),
+[Go](framework/profiles/go.md), and [WPF (.NET)](framework/profiles/wpf.md)—drawn from real
+projects, plus unexercised ecosystem starter defaults in
+[profiles](framework/profiles/README.md) (TypeScript/Node, Rust, PHP/Laravel, Python). For any
+unprofiled stack, `start` writes a slim Draft `docs/stack-profile.md` against the real code.
+A full profile joins the kit only after real-project use.
 
 | Skill | Does | Evidence |
 |---|---|---|
@@ -244,13 +247,13 @@ against the real code. A profile joins the kit once it has been used on a real p
 | [`plan`](skills/plan/SKILL.md) | Larger agreed work: verifiable increments, dependencies, integration checkpoints and resumable handoffs | Idea; Trial workflow |
 | [`decide`](skills/decide/SKILL.md) | ADRs, and the evidence recorded back once a feature is built | Used once, in an earlier form |
 | [`review`](skills/review/SKILL.md) | A fresh-context review from the criteria and the real check output, deepest in red zones | Used once, in an earlier form |
-| [`start`](skills/start/SKILL.md) | New project: an interview, then a running skeleton with one check command, guardrails, CI, decisions and risk zones, before any feature | Idea |
+| [`start`](skills/start/SKILL.md) | New project: batch defaults, then a Minute-1 harness (prototypes) or Level 2 skeleton with check command, guardrails and CI | Idea |
 | [`refactor`](skills/refactor/SKILL.md) | Restructuring with no behaviour change: callers traced, tests green before and after | Idea |
 | [`sensor`](skills/sensor/SKILL.md) | A recurring mistake becomes a check whose message says how to fix it | Idea |
 | [`garden`](skills/garden/SKILL.md) | Finds stale instructions, drift and overdue follow-ups; proposes small fixes | Idea |
 | [`measure`](skills/measure/SKILL.md) | Whether agent work holds: corrections, rework, escaped defects, test reliability and maintainability trends | Idea |
 | [`operate`](skills/operate/SKILL.md) | MCP servers, agent APIs, and embedded model features: one contract, a designed tool list, read-only until granted | Idea |
-| [`route`](skills/route/SKILL.md) | Optional: which model and effort for each role, without launching anything | Idea |
+| [`route`](skills/route/SKILL.md) | Optional: which model, host surface and effort for each role (including local-only boundaries), without launching anything | Idea |
 | [`context`](skills/context/SKILL.md) | Optional: gathers or recovers the evidence a long task needs, from the repository | Idea |
 
 ## What it does not do
@@ -265,7 +268,7 @@ against the real code. A profile joins the kit once it has been used on a real p
 
 ## Evidence
 
-**Version 0.6.1, preview candidate; publication pending.** Rules still change; see [CHANGELOG.md](CHANGELOG.md)
+**Version 0.7.0, preview candidate; publication pending.** Rules still change; see [CHANGELOG.md](CHANGELOG.md)
 and [ROADMAP.md](ROADMAP.md). The reference projects are real line-of-business applications
 built with coding agents; they are not named here.
 
@@ -293,8 +296,8 @@ built with coding agents; they are not named here.
 - **Operate OP-1 to OP-8**, which describe one reference project's built and running design.
   Graded on two projects; whether they hold for other products is untested. OP-9 to OP-11
   are not part of that evidence.
-- **The Django profile's unmarked mechanisms**, used on one reference project. Items marked †
-  have not run anywhere.
+- **The Django, Go and WPF profiles' unmarked mechanisms**, drawn from reference projects in
+  those stacks. Items marked † are draft/ecosystem recommendations not yet exercised across them.
 - **Plugin install** of `assess` in Claude Code and in Codex (ChatGPT desktop app).
 
 **Fixture-tested**
@@ -310,6 +313,11 @@ built with coding agents; they are not named here.
   unresolved; fixture success was not active enforcement.
 
 **Idea**
+- **0.7 self-contained setup, Minute-1 prototype fast path, Gemini recipe and multi-model routing:**
+  inline daily workflow in `templates/AGENTS.md` without external kit dependency,
+  batch-default `start`, draft-first `spec`, Draft `framework/agents/gemini.md`, and
+  multi-model / local-LLM routing setup and adoption (`WK-7` promoted to Scored). Multi-host
+  and local-LLM trials remain pending.
 - **Prevention-first setup:** actionable failure exercises, structural snapshots during relevant
   setup and unfamiliar-maintainer outcome trials. No successful field trial yet; see
   [workflow limits](framework/validation/adoption.md#prevention-first-setup-refinement-06).
@@ -329,7 +337,8 @@ built with coding agents; they are not named here.
 - **Rules added or rewritten in 0.4** that no project has met yet, for example MT-2's file-size
   and duplication limits, the GR-1 exception for a read-only development credential, and
   OP-9 to OP-11 (designed tool list, embedded model features, credentials issued for this server).
-- **Any stack other than Django**, and the full change flow under Codex or Grok Build.
+- **Stacks beyond Django, Go and WPF** (the starter defaults in `framework/profiles/README.md`
+  are unexercised), and the full change flow under Codex, Grok Build or Gemini.
 
 The kit's own check (Python 3.11+ and Git):
 

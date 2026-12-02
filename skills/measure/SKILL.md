@@ -6,7 +6,8 @@ description: Report whether agent-built work holds - first-pass check rate, huma
 # Measure whether agent work holds
 
 Agent work can look done and not be. This skill shows, with a few numbers, whether the
-harness is catching that (MS-1). Never count lines generated.
+harness is catching that (MS-1). Never count lines generated. Write to the user in plain
+English—never show naked rule IDs.
 Read the project's `docs/maintainability.md` if it exists.
 
 Track test flakes/retries, quarantine age, skips/exclusions, suite duration and escaped

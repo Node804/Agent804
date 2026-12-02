@@ -11,6 +11,7 @@ capabilities; it does not install tools or establish permissions. One model rema
 | Claude Code | [claude-code.md](claude-code.md) | Historical feature trial; Stop integration withdrawn; action-control setup still needs trials |
 | Codex | [codex.md](codex.md) | Desktop completion trial failed; Stop integration removed; direct checks and action-control setup remain |
 | Grok Build CLI | [grok-build.md](grok-build.md) | Draft action settings and isolated skill discovery; Stop integration withdrawn, live action-control trials pending |
+| Gemini CLI / Antigravity | [gemini.md](gemini.md) | Draft host guidance (`AGENTS.md`, `GEMINI.md`, progressive skills); live host trials pending |
 | ChatGPT and custom API hosts | [chatgpt.md](chatgpt.md) | Capability-specific guidance; no general execution/enforcement claim |
 
 ## Capability check before claiming protection

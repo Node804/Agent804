@@ -5,138 +5,103 @@ description: Set up an empty project with instructions, checks, guardrails, a wa
 
 # Start a project
 
-Target Level 2 — Controlled before the first feature, or report explicit gaps. No commit,
-push, deploy or migration without the developer's specific instruction (GR-7).
+Target the project's destination in `framework/levels.md`: a fast Minute-1 harness for personal
+prototypes, or Level 2 — Controlled for production or shared work. No commit, push, deploy or
+migration without the developer's specific instruction (GR-7). Write to the user in plain
+English—never show naked rule IDs; explain protections and choices plainly.
 
 **Resources:** Claude Code `${CLAUDE_PLUGIN_ROOT}/framework/` and
 `${CLAUDE_PLUGIN_ROOT}/templates/`; other agents `../../framework/` and `../../templates/`
-from this file. Read only the sections/resources needed for the current step; do not preload
-all profiles, templates, host recipes or historical records.
+from this file. Read only sections needed for the current step.
 
-## 1. Establish the starting point and target
+## 1. Establish scope in one confirmation turn
 
-- Inspect files, branch and dirty work. Existing application code uses `adopt` (Claude Code
-  `${CLAUDE_PLUGIN_ROOT}/skills/adopt/SKILL.md`; otherwise `../adopt/SKILL.md`) or read-only
-  `assess`. Preserve changes; never automatically reset or stash.
-- Initialize Git if needed; reuse an appropriate task branch or create one (GR-3), even
-  for an empty repository on its default branch. Do not commit to enable worktrees.
-- Read `framework/levels.md`: Practices, Scoring and How much a project needs. Read the
-  trigger table in `framework/modules.md`; then only triggered module sections.
-- Reuse known answers; ask remaining questions one at a time, offering a default:
-  purpose/users; impact if it breaks; prototype or production; stack; who can review code;
-  any MCP/agent API/tools or embedded model feature; concurrent writers. Sign-in names alone
-  do not trigger Security; use the actual module triggers. Mark disposable prototypes in README.
-- Recommend an established typed stack with a profile if no preference exists. If nobody
-  can read the code, explain the remaining reviewer need and recommend small red zones.
-  Set the target/additions and triggered modules with their cost in two or three sentences.
-  Explain protections and consequential choices plainly; no rule/tool study is prerequisite.
+1. Inspect files, branch and dirty work. Existing app code uses `adopt` (Claude Code
+   `${CLAUDE_PLUGIN_ROOT}/skills/adopt/SKILL.md`; otherwise `../adopt/SKILL.md`) or `assess`.
+   Preserve changes; never auto-reset or stash.
+2. Init Git if needed and switch to or create a task branch (GR-3). Do not commit merely to
+   enable worktrees.
+3. Read `framework/levels.md` (Practices, Scoring, How much a project needs) and the trigger
+   table in `framework/modules.md` (load triggered sections only if a module applies).
+4. Infer as much as possible from the user's brief (purpose, failure impact, prototype vs.
+   production, stack, reviewer, MCP/AI surface, concurrent writers, and single model vs.
+   multi-model/local-LLM routing). Present **one** compact proposal with defaults and ask once
+   to confirm or adjust. Ask follow-up questions only for high-risk ambiguity (customer/personal
+   data, money, external writes, or unclear stack). Sign-in names alone do not trigger Security.
+   Mark disposable prototypes in README. Recommend an established typed stack if none is named;
+   if nobody can review code, note the gap and advise small red zones.
+   If multi-model or local-LLM routing is requested, confirm in that same turn which model/host
+   covers each tier (`Strongest`, `Mid`, `Fast`, `Local-only`) and whether any paths must stay
+   off cloud providers.
 
-## 2. Select mechanisms
+## 2. Select tools and host controls
 
-Read `framework/profiles/README.md` and only the applicable stack profile. Without one,
-copy `_template.md` into `docs/stack-profile.md`, agree actual mappings/versions and mark
-Draft. Record missing mechanisms. Agree public-interface scope, complexity/file-size/
-duplication limits and exception review before building (MT-2).
+1. Read `framework/profiles/README.md` and the stack profile if one exists. Without a shipped
+   profile, start with a slim Draft `docs/stack-profile.md` (tools, check/fix commands, gaps)
+   or copy `_template.md` and expand rule rows as gates are adopted. Agree `MT-2` limits and
+   `ST-1` convention (defaulting to the language's standard formatter/linter; record any
+   departure).
+2. Read the shared host checklist (Claude Code `${CLAUDE_PLUGIN_ROOT}/framework/agents/README.md`,
+   otherwise `../../framework/agents/README.md`) and only the selected host profile. Record
+   actual version/capabilities only when needed for Level 2+ (`templates/agent-host.md`).
+3. For concurrent writers only, follow Claude Code `${CLAUDE_PLUGIN_ROOT}/framework/worktrees.md`,
+   otherwise `../../framework/worktrees.md` (WK-6). Work sequentially before a baseline commit.
+4. Core scanners and dependency review apply to every project (SE-2, SE-3). If Security
+   triggers, agree owner, assets, trust boundaries, abuse cases, versioned requirements and
+   deadlines (SE-1, SE-6). Offer `templates/editorconfig` and `templates/gitattributes`. On
+   multi-model or budget opt-in, fill `templates/model-routing.md` (`WK-7`) with host surfaces
+   and allowed providers/local-only data scope; launch no model or account probes.
 
-Use the shared host checklist, Claude Code `${CLAUDE_PLUGIN_ROOT}/framework/agents/README.md`,
-otherwise `../../framework/agents/README.md`, and only the selected host profile. Record
-actual version/capabilities using `templates/agent-host.md`; file presence is not enforcement.
-For concurrent writers only, follow Claude Code `${CLAUDE_PLUGIN_ROOT}/framework/worktrees.md`,
-otherwise `../../framework/worktrees.md`. Before a baseline commit, work sequentially;
-otherwise isolate checkout/resources and check state (WK-6).
+## 3. Build in order (Minute-1 first; harden for Level 2+)
 
-Every project needs core scanners/dependency trust (SE-2, SE-3). If Security triggers, agree
-owner, assets, trust boundaries, credible abuse cases, versioned requirements and finding
-deadlines (SE-1, SE-6). Use the language's standard formatter/linter unless the developer
-chooses another convention; record why (ST-1). Offer `templates/editorconfig` and
-`templates/gitattributes`. Choose one debt record, initially empty. Only on routing opt-in
-use `templates/model-routing.md`; setup launches no models or account probes.
+For personal exploratory prototypes, complete the **Minute-1 harness** (steps 1–4 light, plus
+skeleton and `GR-1`–`GR-4`, `GR-7`) and defer heavy records, CI and `MT-2` negative-fixture
+drills until the work carries forward. For production or Level 2+ targets, build all steps:
 
-## 3. Build in this order
-
-1. **Tools:** use the profile's pinned package manager/lock file, formatter/linter, type/test
-   runner, complexity/size/duplication checks and documentation/example/unused-code checks
-   (MT-2). Keep judgment reports visible. Review dependency sources and build execution
-   before installing (SE-3). Security checks show freshness, safe detection evidence and
-   error/skip handling (SE-2). Format/lint checks report; separate commands fix (ST-1).
-   Editor/pre-commit integrations use the same config; CI still runs the full check (CK-6).
-2. **One check (CK-1):** wrap all applicable checks, document the actual command in
-   instructions. `.agent-check` is optional completion-adapter configuration.
-3. **Skeleton (SK-1, SK-2):** one rerunnable fresh-clone bootstrap, a running page/endpoint
-   behind access control and a representative end-to-end test in CI (TS-5). Environment
-   configuration has no hard-coded paths/hosts (SK-4). Show allowed/refused requests, the
-   refusal with no effect (AR-1). When target requires AR-1, check entry points missing access
-   rules; diagnostics tell the agent how to fix them (CK-4). Validate writes once (AR-4),
-   parse input at boundaries and encode for destinations (AR-6). Document public contracts,
-   failures/side effects (MT-1) and scoped navigation/test commands (IN-4).
-   If Operate applies, use `operate` for O1/O2: one action declaration serves UI/API/tools
-   under the same access rules, machine credentials start read-only, results are bounded
-   and effect is server-enforced (OP-9). No production credential reaches a local process
-   (OP-11); embedded prompts/allowed actions live in the repo and output cannot approve or
-   publish (OP-10). Security-triggered projects demonstrate safe defaults (SE-4).
-4. **Instructions:** merge `templates/AGENTS.md` as shared authority (IN-1), actual check
-   first (CK-2), line budget enforced (IN-3). Keep the `spec` discovery instruction portable;
-   verify resolution in the selected host without embedding local install/cache paths.
-   Keep only otherwise-missed guidance; plain
-   statements (IN-6), repeated procedures in skills (IN-7), area rules scoped. Preserve dry-run
-   scripts (GR-6) and done criteria (WK-5). Link applicable security/worktree/routing records.
-   Explain growth: a correction repeated twice becomes guidance; enforceable guidance moves
-   to a check. For Claude Code, `CLAUDE.md` contains `@AGENTS.md`; verify actual host loading.
-5. **Guardrails (GR-1 to GR-4, GR-7):** require human consent, task branches and current
-   check commands/scope/results. Failed or missing checks remain incomplete. Isolate test
-   credentials/data; no production secrets, except a GR-1 development exception the person
-   decides and records in `docs/security.md`. Preserve stricter settings/trust when merging
-   authorized action controls. Core needs no completion hook. Only for opted-in GR-8 and
-   a supported host, use Claude Code `${CLAUDE_PLUGIN_ROOT}/framework/agents/completion.md`,
-   otherwise `../../framework/agents/completion.md`; agree runtime/prerequisites first.
-   No Stop adapter ships in 0.6; do not recreate withdrawn integrations during setup.
-   Headless work states done/check/scope/stop/sign-off and runs sandboxed (GR-5).
-6. **CI:** run the same check from committed state in a clean environment, blocking red
-   merges (CK-8). Use `templates/pull_request_template.md`; a person reviews every merge.
-7. **Records:** create only records needed for the selected scope, from the templates:
-   ADR 0001 (Proposed) holds interview/stack/target answers with linked evidence (DC-1 to
-   DC-3); `docs/specs/`, `docs/plans/`, `docs/evidence/` hold later work. Keep ADR/evidence
-   templates as `0000-template.md`. Draw `docs/risk-zones.md` with the developer.
-   Describe the running skeleton in an existing README/contract or `current-behavior.md`
-   (IN-5). Replace the instructions' `<path>` with that location, and cite sources/tests,
-   revision/patch and gaps. Unbuilt
-   features stay proposed; local tests do not prove deployment. Add the profile's changelog
-   mechanism (WK-4). Create `docs/maintainability.md` with checks, limits, interfaces and
-   exceptions; no invented legacy baseline. Retain initial complexity, size, duplication and
-   boundary-exception reports from installed checks in its Measurements index (MS-1), with
-   date, revision/patch, command/tool version, scope, report links and unavailable coverage.
-   Capture actual skeleton observations after fixture cleanup; snapshots approve no exceptions
-   and do not establish trends. Create `docs/security.md` with core scanner/trust
-   evidence and applicable exception/module sections, without secrets or sensitive incidents.
-   For concurrent work, copy the worktree playbook to `docs/worktrees.md` and fill actual
-   bootstrap/resource/cleanup commands. README links commands, policies, tests and evidence;
-   instructions retain independent test contexts, truthful red handoffs and human review.
+1. **Tools and one check (CK-1, CK-6, ST-1, SE-2, SE-3, TS-10, TS-12):** Pin package manager/lock
+   file; review dependency sources before installing. Configure formatter/linter (check reports
+   without rewriting; separate fix command), type/test runners, and security scans (visible
+   failures/skips/freshness). Editor/pre-commit hooks reuse the same config (`CK-6`). Add `MT-2`
+   complexity/size/duplication checks and unused-code reports (`MT-3`) for Level 2+ or when ready.
+   Wrap everything in one nonzero-propagating check command.
+2. **Walking skeleton (SK-1, SK-2, SK-4):** Create one rerunnable fresh-clone bootstrap, a
+   running app/endpoint, and one representative E2E test (TS-5) with env-based config. For
+   Level 2+ / multi-user apps: declare access on entry points with refusal tests (`AR-1`),
+   diagnostic hints (`CK-4`), single write validation (`AR-4`), boundary parsing/encoding
+   (`AR-6`), documented public contracts (`MT-1`) and scoped navigation (`IN-4`). For
+   Operate, use `operate` (OP-9, OP-10, OP-11); for Security, demonstrate safe defaults (`SE-4`).
+3. **Self-contained instructions (IN-1, IN-3 to IN-7, CK-2, GR-6, WK-5):** Merge
+   `templates/AGENTS.md` into root `AGENTS.md` with the real check command first, concrete
+   repo paths replacing `<... path>` placeholders (omitting unbuilt sections), plain-English
+   rules with no naked rule IDs, and line budget enforced. Keep it standalone so the next
+   developer needs no external kit; for Level 2+/3 projects wanting local playbooks, export
+   standalone `spec`/`review` copies into `.agents/skills/` or `docs/agents/` by stripping
+   `${CLAUDE_PLUGIN_ROOT}`, `../../` kit links, sibling skill links and rule IDs and using
+   repo-local paths only. Link `CLAUDE.md` / `GEMINI.md` to `@AGENTS.md` as needed, keep
+   `IN-5` current behavior in README or `current-behavior.md`, and if multi-model routing is
+   enabled, add a short routing pointer (follow `docs/model-routing.md`, respect local-only
+   paths, record models used per role in the plan or PR).
+4. **Guardrails and CI (GR-1 to GR-5, GR-7, CK-8):** Require task branches, human approval for
+   commit/push/deploy/migrate, and isolated test credentials/data (any `GR-1` read-only dev
+   exception recorded in `docs/security.md`). Merge authorized host action settings without
+   weakening stricter rules. Core needs no completion hook (`GR-8` is opt-in Trial only; load
+   Claude Code `${CLAUDE_PLUGIN_ROOT}/framework/agents/completion.md`, otherwise
+   `../../framework/agents/completion.md` only if requested—no Stop adapter ships in 0.6/0.7).
+   Headless runs state done/check/scope/stop/sign-off and run sandboxed (`GR-5`). Add CI
+   running the full check from committed state (`CK-8`) and `templates/pull_request_template.md`.
+5. **Records (Level 2+ or when promoted):** Create only needed files from templates: ADR 0001
+   (Proposed) + `0000-template.md` for ADR/evidence (`DC-1`–`DC-3`), `docs/risk-zones.md`,
+   `docs/maintainability.md` with initial `MS-1` snapshot, `docs/security.md`, changelog
+   mechanism (`WK-4`), and `docs/worktrees.md` if concurrent.
 
 ## 4. Prove and report
 
-Run bootstrap and the full check; preserve actual output. Exercise negative fixtures through
-the ordinary project check, preserving nonzero failures. In isolation, demonstrate:
+Run bootstrap and the full check; preserve actual output. Exercise failure checks suited to the
+target: style check reports without rewriting and fix is idempotent (`ST-1`); test counts/skips
+and empty-suite failure (`TS-12`); secret/gitignore isolation (`SE-2`); and for Level 2+,
+`AR-1`/`AR-3`/`MT-2` nonzero fixtures with `CK-4` diagnostics, restored cleanly afterwards.
+Verify host instruction discovery and safe action refusals.
 
-- Selected host instruction/skill/resource discovery, effective controls and relevant refusals;
-  configuration/fixture success alone cannot establish live host behavior.
-- A missing access rule fails where AR-1 is implemented; each MT-2 violation fails; maintained
-  examples run and unmapped mechanisms remain gaps. Exercise forbidden dependencies and
-  undeclared cycles where AR-3 is implemented. For representative failures, inspect diagnostics
-  for the offending location, violated constraint and concrete correction under the project's
-  declared architecture (CK-4); a rule ID alone is insufficient. Show correction passes the
-  exercised check, restore fixtures and report unrelated failures separately.
-- A representative security detection (SE-2); `.env`/secrets ignored in Git status.
-- A formatting violation fails without rewriting; targeted fix then an idempotent second fix.
-- Test discovery/counts/skips/exclusions, nonzero propagation and unexpected empty-suite
-  failure, isolated data and real skeleton integration (TS-10 to TS-12). Record environment,
-  revision and results; unexercised mechanisms stay untrialled.
-- Current completion evidence (GR-4); only opted-in supported GR-8 needs an actual correlated
-  lifecycle trial. Unsupported/unverified automation is a Trial finding, not a core hook gap.
-  Worktrees retain isolated resources and private state.
-
-Report what exists and earned level/name against target. Apply `levels.md` Scoring: partial
-or missing gates block; unresolved evidence permits only a separately named provisional level
-with assumptions. A new skeleton cannot demonstrate historical review/TDD. Name unverified
-CI/branch protection and other gaps. Suggest the first feature through `spec`; setup is not
-security certification or deployment approval. Ask before any first commit; a suggested
-message is “Project harness: check, guardrails, walking skeleton”.
+Report earned level vs. target using `framework/levels.md` Scoring (partial/missing gates block;
+unverified CI/host controls stay provisional). Ask before any first commit (e.g., “Project
+harness: check, guardrails, walking skeleton”).

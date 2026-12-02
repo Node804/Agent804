@@ -7,7 +7,7 @@ description: Turn a mistake an agent keeps making, or a review comment that keep
 
 A rule that exists only as prose is a check not yet written (CK-5). This skill writes it, so the
 next session cannot repeat the mistake, and so nobody has to fix the same diff by hand again
-(RV-4).
+(RV-4). Write to the user in plain English—never show naked rule IDs.
 
 The stack's mechanisms are in the kit's Django profile (Claude Code
 `${CLAUDE_PLUGIN_ROOT}/framework/profiles/django.md`, otherwise

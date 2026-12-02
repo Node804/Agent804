@@ -7,6 +7,8 @@ description: Audit a repository against Agent804 levels, rules and triggered mod
 
 Read-only: never edit, install, commit, change trust/policy or launch host/model sessions.
 Report the level supported by actual evidence; assessment is not a prerequisite to adoption.
+Write to the user in plain English—never put rule IDs anywhere in chat reports (not in
+tables, bullets, or parentheses) unless the user explicitly asks for an audit-ID breakdown.
 
 **Resources:** Claude Code `${CLAUDE_PLUGIN_ROOT}/framework/`; other agents `../../framework/`
 from this file. For guided implementation use `adopt`: Claude Code
@@ -70,6 +72,8 @@ report that cause first; dependent execution rules cannot be met by those tests.
 4. For inaccessible host/external facts, restricted files or unexercised history, report
    what is known, the unresolved question and the owner who can settle it. Do not guess met
    or missing. An empty review history does not demonstrate RV-1; metadata is not consent.
+   On a solo-maintainer project, same-account PR merge is not a missing-reviewer finding when
+   the owner inspected the change before merging rather than auto-merging.
 
 Apply these evidence boundaries alongside the tables:
 
@@ -94,10 +98,13 @@ Apply these evidence boundaries alongside the tables:
   do not prove tool design. Inspect embedded prompts/allowed actions and whether output can
   approve/publish. Forwarded foreign tokens, skipped client consent and session-as-login fail
   OP-11. No AI-facing surface means not applicable.
+- **Routing (scored when triggered):** grade WK-7 on routing records, host surface
+  compatibility, allowed-provider/local-only data boundaries, fallback/reserve bounds,
+  cross-family review where available and actual model-per-role notes. Report MS-5
+  comparisons alongside when samples exist. One model in separate contexts needs no routing.
 - **Trial modules:** inspect canonical debt dispositions/authority/closure (MT-5); provenance,
-  stale indexes/dirty inputs and recoverability (IN-8/WK-8); opted-in routing records,
-  role/effort/access/budget bounds, fallbacks and actual independence (WK-7/MS-5). No invented
-  debt, account probes or model sessions. One model in separate contexts remains valid.
+  stale indexes/dirty inputs and recoverability (IN-8/WK-8); and opted-in GR-8 completion.
+  No invented debt, account probes or model sessions.
 
 ## 4. Score and report
 
@@ -112,9 +119,10 @@ and one next action in the first 15 lines. Then give:
 - Named practice progress, lower-level blockers and later strengths; module line with
   triggered modules first and reasons. Above-target gaps are optional, not target requirements.
   If target/additions are met, say so; the level is not product/deployment approval.
-- Strengths and gaps with rule IDs/evidence, most serious first. Distinguish absent from
+- Strengths and gaps in plain English with file/command evidence, most serious first (do not
+  put rule IDs in chat output unless the user asks for audit IDs). Distinguish absent from
   designed-but-unexercised. Retain all verified findings without implying consent to fix them.
-- **Do next:** one bounded adoption increment: benefit, scope, rule IDs, rough size and
+- **Do next:** one bounded adoption increment in plain English: benefit, scope, rough size and
   observable evidence. Prioritize serious risks, target additions, then required-level gates.
   A prototype needing only scenarios/decisions does not owe the rest of Level 3.
   Offer at most two optional follow-ups; do not convert the report into today's full backlog.

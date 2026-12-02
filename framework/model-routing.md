@@ -14,16 +14,16 @@ Which model does which job changes the software, not just the bill. Three reason
    skipped is the separate test context, the review and the final check: the steps the rest
    of the framework depends on. Plan so those are never the ones cut.
 
-Routing is the Routing [module](modules.md#routing), a trial. One model in separate contexts
-meets every core level; nothing here is required to climb them. The
-[`route`](../skills/route/SKILL.md) skill recommends assignments; it never launches a model
-or spends allowance.
+Routing is the scored Routing [module](modules.md#routing) when multiple development models
+or a model budget apply. One model in separate contexts meets every core level; nothing here
+is required for single-model repos. The [`route`](../skills/route/SKILL.md) skill recommends
+assignments; it never launches a model or spends allowance.
 
-## Roles and tiers
+## Roles, tiers and local LLMs
 
 Write routing in roles and capability tiers, never model names: names date within months,
-tiers do not. Map tiers to the models you actually have, and record the actual model used for
-each role in the plan or PR (WK-7).
+tiers do not. Map tiers to the models and hosts you actually have (including cloud CLIs, IDEs
+and local LLMs), and record the actual model used for each role in the plan or PR (WK-7).
 
 | Role | Starting tier | Why |
 |---|---|---|
@@ -31,7 +31,13 @@ each role in the plan or PR (WK-7).
 | Review | Strongest, and a different model from the author where available | Judgement, plus independence |
 | Acceptance tests | Strong or mid | Needs to reason from criteria, not from code; check its output types and lints before handover (TS-7) |
 | Implementation | Mid, raised for security, concurrency or cross-module work | Most code is routine once criteria and tests exist |
-| Search, running checks, mechanical edits | Fast | Speed and cost; deterministic tools do the checking |
+| Search, running checks, mechanical edits, local drafts | Fast or Local-only | Speed, zero marginal cost and local data isolation; deterministic checks govern |
+
+Match each host's real tool surface: a chat-only session cannot verify the check command, and
+a smaller local LLM may lack reliable multi-file editing or tool calling. Keep weak or
+unverified local models off `Strongest` design and security review, and never treat local-model
+output as proof without deterministic checks (CK-3, GR-4). Use a `Local-only` boundary for
+code or data that cannot be sent to external providers.
 
 These are starting points. Move a role up a tier when its results show it needs one, and down
 when a cheaper tier produces the same accepted outcomes. Use each model's own effort setting

@@ -21,16 +21,30 @@ Rules that are pure process (decisions, review, measurement) need no mapping.
 
 | Profile | Status |
 |---|---|
-| [Django](django.md) | Reference: run on two real projects. Mappings marked † have not run yet |
+| [Django](django.md) | Reference: run on reference Python/Django projects. Mappings marked † have not run yet |
+| [Go](go.md) | Reference: drawn from two reference Go projects. Mappings marked † are draft additions |
+| [WPF (.NET on Windows)](wpf.md) | Reference: drawn from two reference WPF/.NET projects. Mappings marked † are draft additions |
 
-That is the only one, on purpose. A profile written ahead of time, for no project, guesses
-at versions and mechanisms and goes stale. For any other stack, `start` copies
-`_template.md` into the project as `docs/stack-profile.md` and fills it in with the user,
-against the real project and its real versions. It stays **Draft** until it has run.
+Full profiles are added to this kit only after real-project use: bootstrap, check and CI
+working, a refused request shown to fail safely, and the gaps written down in
+[validation](../validation.md) and the README status. A profile written ahead of time guesses
+at versions and goes stale. For any other stack, `start` writes a slim Draft
+`docs/stack-profile.md` first (tools, check/fix commands, gaps) or copies `_template.md`
+against the real project and its real versions, expanding rule rows as gates are adopted. It
+stays **Draft** until it has run.
 
-A profile is added to this kit only after it has been used on a real project: bootstrap,
-check and CI working, a refused request shown to fail safely, and the gaps written down in
-[validation](../validation.md) and the README status.
+## Ecosystem starter defaults (unexercised)
+
+When no full profile exists yet, `start` may propose standard tools from this table as a
+starting bundle and verify exact versions against the target repo (keep `docs/stack-profile.md`
+marked **Draft** until exercised):
+
+| Stack | Lock / manager | Format & lint | Type / compiler & test | Security & boundaries |
+|---|---|---|---|---|
+| **TypeScript / Node** | `pnpm` / `npm` (`pnpm-lock.yaml` / `package-lock.json`) | `eslint` + `prettier --check` | `tsc --noEmit`, `vitest` / `playwright` | `npm audit` / `pnpm audit`, `dependency-cruiser` |
+| **Rust** | `cargo` (`Cargo.lock`) | `cargo fmt --check`, `cargo clippy -- -D warnings` | `cargo check`, `cargo test` | `cargo audit` / `cargo deny`, workspace crate boundaries |
+| **PHP / Laravel** | `composer` (`composer.lock`) | `laravel/pint --test` (PSR-12), `phpstan` / `larastan` | `php artisan test` / `pest` | `composer audit`, middleware auth & validation |
+| **Python (non-Django)** | `uv` (`uv.lock`) | `ruff format --check`, `ruff check` (`E,F,I,B,UP,S,C90`) | `mypy` / `pyright`, `pytest` | `pip-audit`, `gitleaks`, `import-linter` |
 
 ## What a new profile maps
 

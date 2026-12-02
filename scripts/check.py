@@ -152,6 +152,25 @@ def rule_alignment_gaps(root: Path) -> list[str]:
     return gaps
 
 
+def manifest_sync_errors(root: Path) -> list[str]:
+    """Keep Claude, Codex/Grok and Gemini plugin manifests aligned."""
+    errors: list[str] = []
+    claude = json.loads((root / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    codex = json.loads((root / "plugin.json").read_text(encoding="utf-8"))
+    gemini_path = root / "gemini-extension.json"
+    for field in ("name", "version", "description", "author", "license"):
+        if claude.get(field) != codex.get(field):
+            errors.append(f"plugin.json: {field} differs from .claude-plugin/plugin.json")
+    if not gemini_path.exists():
+        errors.append("gemini-extension.json: missing root Gemini extension manifest")
+        return errors
+    gemini = json.loads(gemini_path.read_text(encoding="utf-8"))
+    for field in ("name", "version", "description"):
+        if claude.get(field) != gemini.get(field):
+            errors.append(f"gemini-extension.json: {field} differs from .claude-plugin/plugin.json")
+    return errors
+
+
 def main() -> int:
     errors: list[str] = []
     errors.extend(check_resources(ROOT))
@@ -211,12 +230,11 @@ def main() -> int:
         except json.JSONDecodeError as exc:
             errors.append(f"{js.relative_to(ROOT).as_posix()}: invalid JSON ({exc})")
 
-    # Claude Code reads .claude-plugin/plugin.json and Codex the root plugin.json: keep in step.
-    claude = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
-    codex = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
-    for field in ("name", "version", "description", "author", "license"):
-        if claude.get(field) != codex.get(field):
-            errors.append(f"plugin.json: {field} differs from .claude-plugin/plugin.json")
+    # Keep Claude, Codex/Grok and Gemini manifests in step.
+    try:
+        errors.extend(manifest_sync_errors(ROOT))
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(f"Manifest sync check failed: {exc}")
 
     for name in ("codex-config.toml", "grok-project.toml", "grok-user-config.toml"):
         try:

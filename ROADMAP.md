@@ -1,13 +1,14 @@
 # Roadmap
 
-**Status:** 0.6.1, preview, not yet released. What is proven and what is only an idea is in
+**Status:** 0.7.0, preview, not yet released. What is proven and what is only an idea is in
 the README's Evidence section; this page is what's next and why things are the way they are.
 
-## Before the 0.6.1 preview release
+## Before the 0.7.0 preview release
 
-Advance the public preview from 0.4 to 0.6.1 after review and package verification. Commit
-and push are authorized in chat; tags and release publication remain separate. The final ZIP
-is rebuilt from the release commit. See [release notes](docs/releases/0.6.1.md).
+Advance the public preview from 0.4 to 0.7.0 after field trials, review and package
+verification. Commit and push are authorized in chat; tags and release publication remain
+separate. The final ZIP is rebuilt from the release commit. See
+[release notes](docs/releases/0.7.0.md).
 
 - [x] ChatGPT review of the 0.4 rewrites against 0.3 (2026-11-01); corrected the missing-interface
       test exception, stale gate/lifecycle summaries and conditional Security setup.
@@ -15,10 +16,12 @@ is rebuilt from the release commit. See [release notes](docs/releases/0.6.1.md).
       developer, with the follow-up Operate corrections checked on 2026-11-01.
 - [x] Complete fresh review of the full 0.4-to-0.6 delta, including cumulative scoring;
       corrected stale core-hook mappings in profiles and the worktree playbook.
+- [ ] Trial the 0.7.0 fast `start` + draft-first `spec` + self-contained harness on a real
+      small app (e.g., Windows desktop or TypeScript/Node) and exercise the starter defaults.
+- [ ] Exercise `framework/agents/gemini.md` on a real Gemini CLI / Antigravity session.
 - [ ] Reassess reference projects separately; do not convert old scores or claim completed trials.
-- [x] Verify a local candidate ZIP and prepare release notes; extraction passes the full check.
-- [ ] Verify a fresh 0.6.1 package; the earlier 0.6.0 candidate predates these changes.
-- [ ] Rebuild `agent804-0.6.1.zip` from the release commit; publish after explicit authorization.
+- [ ] Verify a fresh 0.7.0 package and rebuild `agent804-0.7.0.zip` from the release commit;
+      publish after explicit authorization.
 
 ## Trials before 1.0
 
@@ -70,11 +73,10 @@ trial shows is unclear before moving on.
       work missing from an index and insufficient evidence. Predefine expected outcomes;
       record missed contracts, actual recovery, unnecessary reads and overhead.
       IN-8/WK-8 remain practices; no extra model sessions are authorized by this checklist.
-- [ ] Trial optional routing with one model/separate contexts, multiple classes in one family,
-      and multiple providers where access/data/spend policy permits. Record native effort,
-      shared/unknown/exhausted allowances, bounded escalation and adversarial input boundaries;
-      compare equivalent accepted outcomes including retries/transfer/rework. Actual calls
-      and paid trials require applicable authorization; WK-7/MS-5 remain conditional practices.
+- [ ] Trial multi-model + local-LLM routing across hosts (e.g., Claude, Gemini, Codex, Grok
+      and a local LLM): confirm tier/host surfaces, `Local-only` data boundaries, cross-family
+      fresh review, bounded fallback/effort and comparable outcomes (`WK-7`/`MS-5`). Actual
+      calls and paid trials require applicable authorization.
 - [ ] Exercise host capability records and equivalent bug-fix/feature/refactor/review fixtures
       in Claude Code and Codex. Verify actual instruction discovery, nested overrides, intact
       relocated skill resources and missing-control reporting on the tested clients/OS.

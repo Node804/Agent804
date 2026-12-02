@@ -1,58 +1,59 @@
 ---
 name: route
-description: Recommend which model and effort setting should handle each development role (design, acceptance tests, implementation, review, search) using the models the user actually has, and plan independent review. Use when choosing models for a task or project, when an allowance is running low, or when setting up separate test, code and review contexts. Recommends only; never launches a model or spends allowance.
+description: Recommend which model, host surface and effort setting should handle each development role (design, acceptance tests, implementation, review, search, local-only) using the models the user actually has, and plan independent handoffs. Use when setting up or updating multi-model or local-LLM routing, when an allowance is running low, or when coordinating separate test, code and review contexts. Recommends only; never launches a model or spends allowance.
 ---
 
 # Route work to models
 
-Routing is a trial module; one model in separate contexts is always enough.
+Routing is a scored module (`WK-7`) when multiple development models or a spend budget apply;
+one model in separate contexts is always enough. Write to the user in plain English—never show
+naked rule IDs.
 
 This skill recommends. It does not launch models or agents, change accounts or settings,
-probe paid APIs, or send the project to another provider.
+probe paid APIs, or send the project to an unapproved provider.
 
 ## 1. Find out what is available
 
-- Read the project's `docs/model-routing.md` if there is one, and its security record for
-  providers allowed to receive the code.
-- Ask the user which models they have and which account pays for each, if unknown. Never ask
-  for credentials. A model in a public catalogue is not proof the user can use it.
-- Note the host each model runs in (`docs/agent-host.md`): a model without the tools a
-  role needs cannot fill that role.
+- Read `docs/model-routing.md` (or the routing section in `AGENTS.md`) and `docs/security.md`
+  for providers allowed to receive code and any local-only/confidential boundaries.
+- Ask which models, hosts (`Claude Code`, `Codex`, `Grok`, `Gemini`, local LLMs) and accounts
+  the developer has, if unknown. Never ask for credentials; catalogue presence is not access.
+- Match host surfaces (`docs/agent-host.md`): a chat-only model cannot run `CK-1`, and a small
+  local LLM without reliable multi-file/tool support cannot fill `Strongest` design or review.
 
-## 2. Recommend tiers for the task's roles
+## 2. Recommend tiers and boundaries for the task
 
-Map the user's models to the Strongest, Mid and Fast tiers, then assign the roles the task
-needs. Starting points:
+Map available models to `Strongest`, `Mid`, `Fast` and (where needed) `Local-only`:
 
 | Role | Tier |
 |---|---|
 | Design, specification, architecture | Strongest |
-| Review | Strongest, a different model from the author where available |
-| Acceptance tests | Strong or mid; pass independent validity checks; identify expected missing-interface diagnostics (TS-7) |
-| Implementation | Mid, raised for security, concurrency or cross-module work |
-| Search, running checks, mechanical edits | Fast |
+| Review | Strongest, a different model family from the author where available |
+| Acceptance tests | Strong or Mid; pass independent validity checks (TS-7) |
+| Implementation | Mid, raised to Strongest for security, concurrency or cross-module work |
+| Search, running checks, mechanical edits, local drafts | Fast or Local-only |
 
-Name tiers, not models, in anything kept in the kit; model names belong only in the
-project's `docs/model-routing.md`. For each, give the model, its effort setting and one line
-on why. Raise a tier for security, concurrency or cross-module work; lower one only where
-results have shown the cheaper tier produces the same accepted outcomes.
+Keep rules in the kit tier-based; keep concrete model names in `docs/model-routing.md`. Give
+the model, host, effort setting and one-line reason per role. Never send confidential or
+local-only paths to external cloud providers. Re-check `AGENTS.md` rules when switching to
+newer models (`MS-3`).
 
-Put review on a different model from the author when one is available, and say so when it
-is not. Keep a reserve for review and the final check. If the allowance cannot cover the
-roles at their tiers, say which step is at risk; recommend waiting or a blocked handoff,
-never a silent paid fallback or a lower tier.
+Put review on a different model family from the author when one is available, and say so when
+it is not. Reserve quota for review and the final check. If an allowance runs out, switch to
+an approved same-tier peer, wait, or hand off blocked—never silently skip review, drop below
+the role's tier, or fall back to unapproved paid usage.
 
 ## 3. Prepare the handoffs
 
-For each separate context, list exactly what it receives: the approved criteria, the
-revision, the relevant files and commands. The acceptance-test context gets no
-implementation; the review context gets the diff and real check results before the author's
-explanation. Concurrent writers need separate worktrees (WK-6).
+For each separate context, list what it receives: approved criteria, revision/patch, relevant
+files, local-only boundaries and check commands. Acceptance-test authors receive no
+implementation; reviewers receive the criteria, diff and real check results before the
+author's explanation. Concurrent writers need separate worktrees (WK-6).
 
 ## Report
 
-- The tier mapping and role table, with reasons and anything unknown.
-- Which steps are at risk if an allowance runs out, and the plan for that.
-- The handoffs.
-- What to record afterwards (WK-7, MS-5): the actual model per role, accepted outcome,
-  retries and rework. Mark everything as a recommendation, not something that has run.
+- Tier, host surface and data-boundary table, with reasons and anything unknown.
+- Allowance reserve and fallback plan (`same-tier peer`, `wait`, or `blocked`).
+- Exact handoffs per role.
+- What to record afterwards (WK-7, MS-5): actual model per role in the plan/PR, accepted
+  outcome, retries and rework. Mark recommendations clearly as not yet executed.
