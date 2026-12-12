@@ -5,7 +5,7 @@ Keep this record small; link evidence and assessment findings rather than copyin
 
 - Destination: <target level and triggered modules; not a claim about current status>
 - Current assessment: <link and revision/date, or "not assessed">
-- Agreed scope for this increment: <one improvement and its boundary>
+- Agreed scope for this milestone: <target level milestone (e.g., Level 1 — Guided) or narrower increment, and its boundary>
 - Decisions already made: <conventions, host, reviewer; links to existing authority>
 - Completion evidence: <observable result and commands that prove it>
 

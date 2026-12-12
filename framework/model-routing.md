@@ -17,7 +17,8 @@ Which model does which job changes the software, not just the bill. Three reason
 Routing is the scored Routing [module](modules.md#routing) when multiple development models
 or a model budget apply. One model in separate contexts meets every core level; nothing here
 is required for single-model repos. The [`route`](../skills/route/SKILL.md) skill recommends
-assignments; it never launches a model or spends allowance.
+assignments and writes the repository record once agreed; it never launches a model or spends
+allowance.
 
 ## Roles, tiers and local LLMs
 
@@ -28,7 +29,7 @@ and local LLMs), and record the actual model used for each role in the plan or P
 | Role | Starting tier | Why |
 |---|---|---|
 | Design, specification, architecture | Strongest | Ambiguity, trade-offs and constraints are where mistakes are most expensive |
-| Review | Strongest, and a different model from the author where available | Judgement, plus independence |
+| Review | Strongest, and a different model from the author (different family where available) | Judgement, plus independence |
 | Acceptance tests | Strong or mid | Needs to reason from criteria, not from code; check its output types and lints before handover (TS-7) |
 | Implementation | Mid, raised for security, concurrency or cross-module work | Most code is routine once criteria and tests exist |
 | Search, running checks, mechanical edits, local drafts | Fast or Local-only | Speed, zero marginal cost and local data isolation; deterministic checks govern |
@@ -52,6 +53,22 @@ never editing them to fit; **C** reviews the criteria, tests, diff and real chec
 before reading B's explanation. A, B and C may be one model in three contexts or three
 models. Agreement between models is not correctness: deterministic checks and a human
 reviewer (RV-1) still decide.
+
+## Pre-flight checks and exemptions
+
+A routing map only prevents mistakes if ordinary sessions load it and notice a mismatch before
+doing the work. Concrete model names stay in `docs/model-routing.md`, while root `AGENTS.md`
+carries a short model-name-free pointer so every session sees the duty without embedding model
+names in shared rules (WK-7). Checking only at handoff or report time lets a session on the
+wrong model, the same model as the author, an unrecorded author, an unverified identity, or a
+mismatched observable effort run unchallenged. Because CI cannot inspect which model drives an
+interactive chat, pre-flight pauses are an agent instruction rather than a CI gate.
+
+An explicit human exemption covers only that piece of work, is recorded in the plan or PR
+alongside the models used, and leaves `docs/model-routing.md` untouched so temporary overrides
+do not rewrite policy. Routine work (search, checks, mechanical edits and ordinary
+implementation) stays quiet to avoid prompt fatigue; red-zone edits still stop under the
+project's risk-zone rules even when the model matches.
 
 ## Budgets and data
 

@@ -98,10 +98,13 @@ Apply these evidence boundaries alongside the tables:
   do not prove tool design. Inspect embedded prompts/allowed actions and whether output can
   approve/publish. Forwarded foreign tokens, skipped client consent and session-as-login fail
   OP-11. No AI-facing surface means not applicable.
-- **Routing (scored when triggered):** grade WK-7 on routing records, host surface
-  compatibility, allowed-provider/local-only data boundaries, fallback/reserve bounds,
-  cross-family review where available and actual model-per-role notes. Report MS-5
-  comparisons alongside when samples exist. One model in separate contexts needs no routing.
+- **Routing (scored when triggered):** grade WK-7 on `docs/model-routing.md`, the
+  model-name-free root `AGENTS.md` pre-flight pointer, host surface compatibility,
+  allowed-provider/local-only data boundaries, fallback/reserve bounds, different-model/pairing
+  review (preferring a different family where available), pre-flight spec/review
+  mismatch/unrecorded-author pauses, and actual model-per-role and scoped-exemption notes.
+  Report MS-5 comparisons alongside when samples exist. One model in separate contexts needs no
+  routing.
 - **Trial modules:** inspect canonical debt dispositions/authority/closure (MT-5); provenance,
   stale indexes/dirty inputs and recoverability (IN-8/WK-8); and opted-in GR-8 completion.
   No invented debt, account probes or model sessions.

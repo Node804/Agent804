@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, '0.7.0', 'codex/**']
+    branches: [main, '0.7.*', 'codex/**']
   pull_request:
 
 permissions:

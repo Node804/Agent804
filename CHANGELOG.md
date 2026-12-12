@@ -1,6 +1,35 @@
 # Changelog
 
-## 0.7.0 - Preview candidate (publication pending)
+## 0.7.5 - Preview candidate (publication pending)
+
+- Make multi-model routing actionable and self-checking (`WK-7`, `framework/model-routing.md`,
+  `framework/validation.md`, `skills/route/SKILL.md`, `skills/spec/SKILL.md`,
+  `skills/review/SKILL.md`, `skills/adopt/SKILL.md`, `skills/start/SKILL.md`,
+  `skills/assess/SKILL.md`, `skills/plan/SKILL.md`, `templates/model-routing.md`,
+  `templates/plan.md`, `templates/pull_request_template.md`):
+  - `route` now leads discovery with available hosts/models, role assignments and allowed
+    providers/local-only paths (treating budgets as optional context), and once agreed writes or
+    updates `docs/model-routing.md` and adds a concise, model-name-free pre-flight pointer in
+    root `AGENTS.md` (with or without a feature named), without launching models or probing APIs.
+  - `spec` and `review` run a pre-flight routing check when `docs/model-routing.md` exists,
+    pausing for a scoped per-task human exemption on role/pairing mismatch, same-model or
+    unrecorded-author review (including small pre-PR diffs with no plan file yet), unverifiable
+    model/host identity, or mismatched directly observable effort—recording models and exemptions
+    in the plan or PR without rewriting `docs/model-routing.md`. Routine work stays quiet;
+    red-zone stop rules and single-model repos stay unchanged.
+  - Add `scripts/test_model_routing.py` regression suite (9 tests covering `AC-1`–`AC-9`) and
+    align `assess` grading and `plan` handoffs with the tightened `WK-7` gate.
+- Upgrade `adopt` (`skills/adopt/SKILL.md`, `templates/adoption.md`, `framework/developer-guide.md`,
+  `README.md`, `scripts/context_load.py`) to target the **next unearned level** by default
+  (starting with Level 1 — Guided: instructions with line-budget enforcement, style, complexity/
+  size/duplication limits, security scanners, isolated test reporting and one check command also
+  run by CI), while still supporting narrower increments and always reporting standing vs.
+  destination and remaining gaps.
+- Bump plugin manifests (`.claude-plugin/plugin.json`, `plugin.json`, `gemini-extension.json`),
+  preview banner and docs to `0.7.5`, add `docs/releases/0.7.5.md`, and widen `.github/workflows/ci.yml`
+  push triggers to `0.7.*`.
+
+## 0.7.0 - Public preview
 
 - Make generated harnesses self-contained in the repository (`templates/AGENTS.md`, `start`,
   `adopt`): downstream developers need no external Agent804 installation to run daily work.

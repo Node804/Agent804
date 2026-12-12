@@ -168,18 +168,17 @@ comparisons remain pending; host guidance has no automatic Reference promotion.
 | [OpenAI usage guidance](https://learn.chatgpt.com/docs/pricing?codex-pricing-plans=individual) | Model, context, reasoning, tools and cache affect usage; shared pools and current observations inform MS-5 | No static balance/rate table, invented token conversion, API entitlement or guaranteed saving. Consult each selected provider's current official guidance |
 
 Since 0.4 the guide is written in roles and capability tiers rather than budget accounting,
-and leads with the quality reasons for routing. One reference project's evidence so far: it
-pinned a fast tier for code search and running checks, a mid tier for acceptance-test
-writing, convention review and data lookups, and kept design in the strongest main session.
-That worked over a full feature, with one finding: the mid-tier test writer handed over
-tests with type errors, which led to TS-7 (type-check tests before handover). It was not
-compared against another route, and cost was not measured. That cross-family review catches
-more than same-model review remains a plausible assumption, not a measured result.
-The role/effort/budget policy, local-LLM boundaries and cross-host handoffs are promoted to a
-Scored Routing module (`WK-7`) in 0.7 (`MS-5` remains a reported comparison practice), not an
-empirical claim that model diversity improves correctness. Single-model separate contexts stay
-sufficient. Integrity checks cover references/frontmatter/budgets, not entitlement, quota
-telemetry, local-LLM capability or cost savings; multi-provider/local-LLM trials remain open.
+and leads with quality reasons. One reference project's earlier session pinned a fast tier for
+search/checks, a mid tier for tests/data lookups, and strongest for design; mid-tier test type
+errors led to TS-7, without comparative cost data. A later reference-project session exposed
+four workflow gaps: `route` printed chat advice without writing `docs/model-routing.md`, the
+routing pointer sat in an unloaded doc instead of root `AGENTS.md`, `spec` and `review` lacked
+pre-flight mismatch/same-model/unrecorded-author pauses, and setup opened with billing instead
+of roles and providers. 0.7.5 closes those instruction gaps in `WK-7` and the skills without
+claiming model diversity improves correctness; single-model separate contexts stay sufficient.
+Kit checks verify instructions, links and budgets—not whether every host exposes accurate
+self-identification metadata or obeys pre-flight stops without live multi-host trials, nor
+entitlement, quota telemetry, local-LLM capability or cost savings; live trials remain open.
 
 ## Context management and debt
 

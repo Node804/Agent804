@@ -1,6 +1,6 @@
 # Agent804
 
-![Public Preview · 0.7.0 — Some features and workflows are still being tested across models and agent hosts. Behavior and rules may change.](assets/preview-banner.svg)
+![Public Preview · 0.7.5 — Some features and workflows are still being tested across models and agent hosts. Behavior and rules may change.](assets/preview-banner.svg)
 
 **Build the harness before the app.** A framework and skill set for working with coding
 agents, from Node 804.
@@ -10,7 +10,7 @@ agents, from Node 804.
 | Your situation | Ask for |
 |---|---|
 | Starting a new project | `start` — build a running skeleton with checks and guardrails |
-| Existing code; you want help adding protections | `adopt` — inspect what is there and help put the first useful improvement in place |
+| Existing code; you want help adding protections | `adopt` — inspect what is there and advance to the next level (starting with Level 1 — Guided), or implement one chosen piece |
 | Existing code; you want a baseline first | `assess` — get a read-only diagnosis, then use `adopt` to act on the findings |
 
 You do not need to know which protections are missing or study the rules before using
@@ -72,10 +72,11 @@ first commit.
 
 **Existing project:** use `adopt` for guided setup, even if you do not know what is missing.
 For a baseline first, use `assess` for a read-only diagnosis, then `adopt` to act on its findings.
-Assessment recommends one bounded next action with optional follow-ups. Adoption walks you
-through the choices and creates missing pieces, such as style conventions or a check command.
-Agree one useful increment, prove what works, then resume later from the project record.
-You can begin before earning Level 1; the full findings are not today's mandatory backlog.
+By default, `adopt` maps what is missing for the next unearned level (starting with Level 1 —
+Guided: instructions with line-budget enforcement, style, complexity/size/duplication limits,
+security scanners, test reporting and one check command also run by CI) and proposes completing
+that milestone—or a smaller increment if you prefer or legacy debt blocks a gate. It always
+reports what was proven, what still blocks the next level and the next step toward your target.
 
 ### 3. Every change
 
@@ -190,7 +191,7 @@ costs nothing ([modules.md](framework/modules.md)).
 | **Maintenance** (trial) | Adopting the harness onto existing code. Verified refactoring and a debt record that never waives a failing check | Idea |
 | **Context** (trial) | Work spans many sessions. Evidence with a known source and age; state recoverable from the repository, not from chat | Idea |
 | **Completion automation** (trial) | The developer opts into automatic end-of-turn checks. No supplied Codex integration after its failed trial | Historical Claude evidence; Grok live continuation unverified |
-| **Routing** | Several models (cloud or local) or a spend budget. Tier/host assignments, local-only data boundaries, reserves and recorded models (`WK-7`; `MS-5` reported) | Used once: tiered subagents on one feature; multi-host/local-LLM additions are ideas |
+| **Routing** | Several models (cloud or local) or a spend budget. Tier/host assignments, local-only data boundaries, pre-flight spec/review mismatch pauses, reserves and recorded models (`WK-7`; `MS-5` reported) | Used once: tiered subagents on one feature; multi-host/local-LLM and pre-flight additions are ideas |
 
 Trial modules are reported by `assess` without a score; promotion requires sufficient
 successful real-project evidence and review. An attempted run alone is insufficient.
@@ -242,7 +243,7 @@ A full profile joins the kit only after real-project use.
 | Skill | Does | Evidence |
 |---|---|---|
 | [`assess`](skills/assess/SKILL.md) | Existing project: the score, which modules apply, the gaps with evidence and one next action. Read-only | **Proven** under earlier scoring; 0.7.0 `assess` exercised twice on a reference Go repository |
-| [`adopt`](skills/adopt/SKILL.md) | Existing project: guided creation of missing protections, one implemented increment at a time, with evidence and a resume point | Idea; isolated setup exercise only |
+| [`adopt`](skills/adopt/SKILL.md) | Existing project: guided setup toward the next unearned level (starting with Level 1 — Guided) or one chosen increment, with evidence, remaining gaps and a resume point | Idea; isolated setup exercise only |
 | [`spec`](skills/spec/SKILL.md) | Discover requirements and interaction outcomes; agree criteria sized to the change, then independent tests first | Used once, in an earlier form; 0.6 discovery and 0.7 draft-first additions are ideas |
 | [`plan`](skills/plan/SKILL.md) | Larger agreed work: verifiable increments, dependencies, integration checkpoints and resumable handoffs | Idea; Trial workflow |
 | [`decide`](skills/decide/SKILL.md) | ADRs, and the evidence recorded back once a feature is built | Used once, in an earlier form |
@@ -253,7 +254,7 @@ A full profile joins the kit only after real-project use.
 | [`garden`](skills/garden/SKILL.md) | Finds stale instructions, drift and overdue follow-ups; proposes small fixes | Idea |
 | [`measure`](skills/measure/SKILL.md) | Whether agent work holds: corrections, rework, escaped defects, test reliability and maintainability trends | Idea |
 | [`operate`](skills/operate/SKILL.md) | MCP servers, agent APIs, and embedded model features: one contract, a designed tool list, read-only until granted | Idea |
-| [`route`](skills/route/SKILL.md) | Optional: which model, host surface and effort for each role (including local-only boundaries), without launching anything | Idea |
+| [`route`](skills/route/SKILL.md) | Optional: set up or update `docs/model-routing.md` and a model-name-free root `AGENTS.md` pre-flight pointer once agreed, without launching anything | Idea; earlier chat-only setup gap observed on a reference project |
 | [`context`](skills/context/SKILL.md) | Optional: gathers or recovers the evidence a long task needs, from the repository | Idea |
 
 ## What it does not do
@@ -268,7 +269,7 @@ A full profile joins the kit only after real-project use.
 
 ## Evidence
 
-**Version 0.7.0, public preview.** Rules still change; see [CHANGELOG.md](CHANGELOG.md)
+**Version 0.7.5, public preview.** Rules still change; see [CHANGELOG.md](CHANGELOG.md)
 and [ROADMAP.md](ROADMAP.md). The reference projects are real line-of-business applications
 built with coding agents; they are not named here.
 
@@ -332,9 +333,10 @@ built with coding agents; they are not named here.
   Successful full enforcement setup remains pending.
 - **0.5 cumulative scoring:** gate mapping is regression-tested; assessment clarity and
   reference-project levels remain untrialled.
-- **Skills not run on real projects:** `start`, `refactor`, `sensor`, `garden`, `measure`, `operate`, `route`
+- **Skills not run on real projects:** `start`, `refactor`, `sensor`, `garden`, `measure`, `operate`
   and `context`, plus the small-change path of `spec`. The partial `adopt` trial does not prove
-  a completed adoption workflow.
+  a completed adoption workflow, and an earlier `route` session on a reference project exposed
+  setup/pre-flight gaps whose fixes remain untrialled.
 - **Modules never run where they apply:** Security, Parallel work, Maintenance and Context. One
   project's attempt at parallel worktrees found its isolation gaps.
 - **Rules added or rewritten in 0.4** that no project has met yet, for example MT-2's file-size

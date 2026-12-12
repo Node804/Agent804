@@ -12,6 +12,21 @@ naked rule IDs.
 **Templates:** Claude Code `${CLAUDE_PLUGIN_ROOT}/templates/`; other agents `../../templates/`
 from this file. Load only the template needed at the chosen size, not the full framework.
 
+## Pre-flight routing check (multi-model repos only)
+
+Skip this check when no `docs/model-routing.md` exists (single-model separate contexts stay
+sufficient). When `docs/model-routing.md` exists, before interviewing or drafting check your
+active model/host—and effort setting only if directly observable in runtime context (never guess
+hidden identity or effort)—against the design/specification role (`WK-7`). Pause with a short
+note if your active model is outside that role, your model/host cannot be verified (report
+unknown), or observable effort mismatches: name your active model/host (or unknown), the
+specification role and the assigned model(s)/effort, ask whether to continue here or move the
+work, and wait for explicit human consent (GR-7). An explicit exemption covers this piece of
+work only, is recorded in the plan or PR alongside actual models used, and never edits or
+rewrites `docs/model-routing.md`. Routine work stays quiet; red-zone stop rules still apply even
+when the model matches. Never launch another model/host, change accounts/settings, ask for
+credentials, probe paid APIs or send code to an unapproved provider.
+
 ## 1. Establish the baseline and size
 
 Read affected current behavior and verify relevant code/config/tests (IN-5). Reuse README/
@@ -78,12 +93,12 @@ and behavior steps. For dependent changes/handoffs use `plan`: Claude Code
   are allowed. Never edit acceptance tests to fit code; suspected wrong expectations return to
   the developer (TS-4). After green, refactor where useful or note none needed; update public
   contracts (MT-1), retire replaced paths (MT-3) and respect limits (MT-2).
-- **Optional coordination:** if `docs/model-routing.md` (or a routing section in `AGENTS.md`)
-  exists, name the target tier/model for tests, implementation and review in each handoff, flag
-  any local-only paths, and record the actual model per role (WK-7); one model in separate
-  contexts is always enough. Concurrent writers need separate checkout/resources and exact
-  patch/commit handoffs (WK-6); uncommitted files do not appear in another worktree. Neither
-  plan nor skill launches sessions or grants commit authority.
+- **Optional coordination:** if `docs/model-routing.md` exists, name the target tier/model for
+  tests, implementation and review in each handoff, flag any local-only paths, and record the
+  actual model per role and any per-task exemption in the plan or PR (WK-7); one model in
+  separate contexts is always enough. Concurrent writers need separate checkout/resources and
+  exact patch/commit handoffs (WK-6); uncommitted files do not appear in another worktree.
+  Neither plan nor skill launches sessions or grants commit authority.
 - **Evidence back up (`decide`):** once tests pass, mark the spec Built and update evidence for
   exercised ADRs/scenarios with actual scope/results. Accepted ADR text/status stays frozen;
   later evidence goes in its linked record and scenario “Now” records exercised outcomes.

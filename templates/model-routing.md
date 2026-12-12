@@ -22,8 +22,26 @@ Only assign roles a host can verify; keep sensitive/restricted paths off cloud p
 | Design and specification | Strongest | Escalate to human on unresolved ambiguity | |
 | Acceptance tests | Strong or Mid | Separate context from implementation; check types/lints first | |
 | Implementation | Mid (Strongest for security/concurrency) | Same-tier peer or wait if quota runs out | |
-| Review | Strongest | Different model family from author when available | |
+| Review | Strongest | Different model from author (prefer different family); follow pairing below | |
 | Search, checks, local drafts | Fast or Local-only | Deterministic checks still govern | |
+
+## Reviewer pairing
+
+| Implementation author model | Allowed reviewer model(s) and effort | Notes |
+|---|---|---|
+| | | Same-model review requires an explicit human exemption |
+
+## Pre-flight checks and exemptions
+
+- Before specification or review, verify the active model and host (and effort setting only when
+  directly observable; never guess hidden identity or effort) against this file.
+- Pause and ask before starting work if the model or observable effort mismatches the role, the
+  reviewer is the same model as the author, the author model was never recorded (including small
+  pre-PR changes with no plan file yet), or the active model/host cannot be verified.
+- An explicit human exemption covers that piece of work only, is recorded in the plan or PR
+  alongside actual models used, and never edits or rewrites `docs/model-routing.md`.
+- Routine work (search, checks, mechanical edits, ordinary implementation) stays quiet; red-zone
+  stop rules still apply even when the model matches.
 
 ## When an allowance runs out
 

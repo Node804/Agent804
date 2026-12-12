@@ -17,7 +17,7 @@ agent-written record or a passing check is not approval and does not authorize a
 - Check: <command and result: tests found, run and skipped>
 - Acceptance tests: <red before the code, green after>
 - Manual check:
-- Models (spec / tests / code / review, when multi-model routing applies):
+- Models (spec / tests / code / review, when multi-model routing applies; include any routing exemption):
 
 ## Security
 

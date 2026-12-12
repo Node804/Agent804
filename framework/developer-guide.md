@@ -20,7 +20,7 @@ by name, or use your host's plugin command.
 |---|---|---|
 | Empty or nearly empty project | `start` | A running skeleton and exercised harness, or explicit setup gaps |
 | Existing code; you want to understand its position | `assess` | A read-only assessment and one recommended next action |
-| Existing code; you want help putting protections in place | `adopt` | One guided, implemented improvement and a continuation point |
+| Existing code; you want help putting protections in place | `adopt` | Guided setup to the next unearned level (or one chosen piece), with remaining gaps and a resume point |
 | Already working with the harness | `spec` or `refactor` | A change sized to the task, with verification and review |
 | Agreed work spans several changes | `plan` (Trial) | Verifiable increments, dependencies, integration checkpoints and a resume point |
 
@@ -55,11 +55,10 @@ setting up a project do not give the agent permission to commit, deploy or acces
 ## Bringing an existing codebase into alignment
 
 Try: **“Use adopt on this existing project. I'm new to this and don't know which protections
-are missing. Inspect what's here, recommend the first useful improvement, and help me put
-it in place.”**
+are missing. Inspect what's here and help me reach Level 1 — Guided.”**
 
-If you know the gap, be specific: **“Use adopt on this repository. Help me create the missing
-check command; keep the existing tools and limit today's work to that setup.”**
+If you want only one piece today, be specific: **“Use adopt on this repository. Help me create
+the missing check command; keep the existing tools and limit today's work to that setup.”**
 
 The adoption workflow starts with what already works. Existing instructions, formatter
 configuration, test runners, plans, ADRs and CI satisfy the framework when they meet the
@@ -67,13 +66,14 @@ properties; their filenames do not need to change, and unused templates stay out
 It maps `AGENTS.md` to your real directories with plain-English rules rather than Agent804
 rule IDs or phantom links.
 
-An incremental check runner can exit zero once all configured checks pass—printing explicit
-`UNCOVERED / PENDING` lines for checks not yet adopted—so daily CI keeps running while you
-build up toward Level 1.
-
-You agree one useful increment and what proves it works. That increment can have several
-dependent steps. Your time and change scope determine a stopping point; the target level
-provides direction without making every gap part of today's assignment.
+By default, `adopt` targets the **next unearned level** (starting with Level 1 — Guided:
+self-contained instructions with enforced line budgets, style, complexity/size/duplication
+limits, security scanners, test reporting and one check command also run by CI) rather than
+stopping at Level 0 with a bare wrapper. If heavy legacy debt blocks a gate—or you prefer
+smaller steps—you can agree a partial increment and let the runner exit zero while printing
+explicit `UNCOVERED / PENDING` lines for deferred checks so daily CI keeps running. Either
+way, `adopt` ends by reporting what was proven, every remaining blocker for the current or
+next level, and the concrete next milestone toward your destination.
 
 For a project missing style guidance and a check command, a possible sequence is:
 

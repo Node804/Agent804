@@ -49,8 +49,9 @@ from this file. Read only sections needed for the current step.
 4. Core scanners and dependency review apply to every project (SE-2, SE-3). If Security
    triggers, agree owner, assets, trust boundaries, abuse cases, versioned requirements and
    deadlines (SE-1, SE-6). Offer `templates/editorconfig` and `templates/gitattributes`. On
-   multi-model or budget opt-in, fill `templates/model-routing.md` (`WK-7`) with host surfaces
-   and allowed providers/local-only data scope; launch no model or account probes.
+   multi-model or budget opt-in, fill `templates/model-routing.md` (`WK-7`) with roles, host
+   surfaces, reviewer pairing and allowed providers/local-only data scope; launch no model or
+   account probes.
 
 ## 3. Build in order (Minute-1 first; harden for Level 2+)
 
@@ -78,9 +79,11 @@ drills until the work carries forward. For production or Level 2+ targets, build
    standalone `spec`/`review` copies into `.agents/skills/` or `docs/agents/` by stripping
    `${CLAUDE_PLUGIN_ROOT}`, `../../` kit links, sibling skill links and rule IDs and using
    repo-local paths only. Link `CLAUDE.md` / `GEMINI.md` to `@AGENTS.md` as needed, keep
-   `IN-5` current behavior in README or `current-behavior.md`, and if multi-model routing is
-   enabled, add a short routing pointer (follow `docs/model-routing.md`, respect local-only
-   paths, record models used per role in the plan or PR).
+   `IN-5` current behavior in README or `current-behavior.md`, and only if multi-model routing is
+   enabled, add a short model-name-free routing pointer in root `AGENTS.md` (follow
+   `docs/model-routing.md`, respect allowed providers/local-only paths, run a pre-flight mismatch
+   check before spec or review pausing for a per-task exemption without rewriting the map, and
+   record models/exemptions in the plan or PR).
 4. **Guardrails and CI (GR-1 to GR-5, GR-7, CK-8):** Require task branches, human approval for
    commit/push/deploy/migrate, and isolated test credentials/data (any `GR-1` read-only dev
    exception recorded in `docs/security.md`). Merge authorized host action settings without
