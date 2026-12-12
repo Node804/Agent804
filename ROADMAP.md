@@ -1,14 +1,13 @@
 # Roadmap
 
-**Status:** 0.7.0, preview, not yet released. What is proven and what is only an idea is in
+**Status:** 0.7.5, public preview candidate. What is proven and what is only an idea is in
 the README's Evidence section; this page is what's next and why things are the way they are.
 
-## Before the 0.7.0 preview release
+## Before the 0.7.5 preview release
 
-Advance the public preview from 0.4 to 0.7.0 after field trials, review and package
-verification. Commit and push are authorized in chat; tags and release publication remain
-separate. The final ZIP is rebuilt from the release commit. See
-[release notes](docs/releases/0.7.0.md).
+Advance the public preview from 0.7.0 to 0.7.5 after review and package verification. Commit
+and push are authorized in chat; tags and release publication remain separate. The final ZIP
+is rebuilt from the release commit. See [release notes](docs/releases/0.7.5.md).
 
 - [x] ChatGPT review of the 0.4 rewrites against 0.3 (2026-11-01); corrected the missing-interface
       test exception, stale gate/lifecycle summaries and conditional Security setup.
@@ -16,11 +15,16 @@ separate. The final ZIP is rebuilt from the release commit. See
       developer, with the follow-up Operate corrections checked on 2026-11-01.
 - [x] Complete fresh review of the full 0.4-to-0.6 delta, including cumulative scoring;
       corrected stale core-hook mappings in profiles and the worktree playbook.
-- [ ] Trial the 0.7.0 fast `start` + draft-first `spec` + self-contained harness on a real
+- [x] Fresh-context review (same model) of the 0.7.5 model-routing spec implementation
+      (2026-12-12); resolved template comment visibility, `assess`/`plan` alignment and README
+      evidence wording.
+- [ ] Trial the 0.7.x fast `start` + draft-first `spec` + self-contained harness on a real
       small app (e.g., Windows desktop or TypeScript/Node) and exercise the starter defaults.
+- [ ] Trial 0.7.5 `route` setup and pre-flight spec/review mismatch pauses across multiple hosts
+      to verify live self-identification and stop-and-ask obedience.
 - [ ] Exercise `framework/agents/gemini.md` on a real Gemini CLI / Antigravity session.
 - [ ] Reassess reference projects separately; do not convert old scores or claim completed trials.
-- [ ] Verify a fresh 0.7.0 package and rebuild `agent804-0.7.0.zip` from the release commit;
+- [ ] Verify a fresh 0.7.5 package and rebuild `agent804-0.7.5.zip` from the release commit;
       publish after explicit authorization.
 
 ## Trials before 1.0

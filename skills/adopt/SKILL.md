@@ -1,91 +1,102 @@
 ---
 name: adopt
-description: Guide incremental adoption on existing code, creating and exercising missing instructions, conventions, checks and protections. Use to begin or continue setup; assess diagnoses read-only and start handles empty projects.
+description: Guide adoption on existing code toward the next unearned level (starting with Level 1 — Guided) or a requested increment, setting up and exercising instructions, checks, style, maintainability, security and guardrails. Assess diagnoses read-only; start handles empty projects.
 ---
 
 # Adopt Agent804 on existing code
 
-Implement one useful increment using the repo's existing layout and conventions. Assessment is
-optional; earning a level is not a prerequisite. Write to the user in plain English—never put
-rule IDs in chat output (keep IDs only in optional audit records when requested).
+Advance the repo to the **next unearned level** (starting with **Level 1 — Guided**) using its
+own layout and conventions—or implement one narrower piece if asked. Assessment is optional. Write
+to the user in plain English—never put rule IDs in chat output (only in optional audit records).
 
 **Resources:** Claude Code `${CLAUDE_PLUGIN_ROOT}/framework/` and
 `${CLAUDE_PLUGIN_ROOT}/templates/`; otherwise `../../framework/` and `../../templates/`
-from this file. Load only the rule rows, `levels.md` destination, `modules.md` triggers and
-profile mappings needed for this increment; record unmapped mechanisms Draft.
+from this file. Read `framework/levels.md` (*Practices behind the level* and *How much a project
+needs*), the `framework/modules.md` trigger table, the stack profile (or `profiles/README.md`,
+marking unmapped tools Draft), and the `framework/rules.md` rows for this milestone.
 
-## 1. Establish and agree one increment
+## 1. Establish standing, destination and milestone
 
-1. Inspect existing instructions, ADRs/decisions, plans/issue links, checks/CI, branch and dirty
-   work; preserve changes and use a task branch (GR-3). Empty projects use `start`.
-2. Reuse existing conventions, tools and answered questions. Propose defaults for missing
-   scope (impact, prototype vs. production, stack/host, reviewer, module triggers) alongside
-   one recommended increment—do not ask seven questions one at a time; reserve follow-ups for
-   high-risk unknowns.
-3. Flag immediate credential/data or destructive-action risks (GR-1, GR-7) without reading
-   secrets. Recommend one improvement (benefit, size, files, criteria per TS-1) plus at most
-   two optional follow-ups. Stay within agreed scope. Behavior changes use `spec`; standalone
-   restructuring uses `refactor` (MT-4).
+1. Inspect existing instructions, checks/CI, formatter/linter, complexity/security tools, tests,
+   ADRs/plans, branch and dirty work; preserve changes and use a task branch (GR-3). Empty
+   projects use `start`.
+2. Map met vs. missing gates for the **next unearned level** (at Level 0, every Level 1 practice:
+   instructions + line-budget check, style, complexity/size/duplication limits, security scanners,
+   isolated tests with counts/empty-suite failure, and one check command also run by CI). Flag
+   immediate credential/data or destructive-action risks (GR-1, GR-7) without reading secrets.
+3. In **one** compact proposal (follow up only on high-risk unknowns), propose destination/scope
+   defaults (impact, prototype vs. production, stack/host, reviewer, module triggers) and
+   recommend **completing the next unearned level**—listing each gap closed, files, rough size
+   and criteria (TS-1). Offer a smaller step-1 fallback if legacy debt blocks a gate or the user
+   wants smaller bites; if the user named one piece, scope to it. Behavior changes use `spec`;
+   standalone restructuring uses `refactor` (MT-4).
 
-## 2. Implement using the repo's own structure
+## 2. Implement agreed protections in the repo's structure
 
-Use only the relevant section below:
+When targeting Level 1 — Guided, implement **all missing Level 1 items** below—do not stop after
+only `AGENTS.md` and a bare wrapper unless the user narrowed scope. For Level 2+ or a focused
+increment, use the relevant items:
 
-- **Instructions (IN-1, IN-3, IN-7, CK-2):** inventory where the repo already keeps specs/issues,
-  plans, decisions, behavior docs, security and high-risk areas. Update existing `AGENTS.md`
-  (or `CONTRIBUTING.md`) using `templates/AGENTS.md` as a property checklist rather than
-  forcing template filenames—omit unbuilt sections, replace `<... path>` placeholders with
-  real repo paths, put actual check commands first, and use plain-English rules with no
-  Agent804 rule IDs. Keep it self-contained so no external kit is needed; link `CLAUDE.md` /
-  `GEMINI.md` to `@AGENTS.md` where used. If exporting standalone `spec`/`review` playbooks
-  into `.agents/skills/` or `docs/agents/`, inline them cleanly: strip `${CLAUDE_PLUGIN_ROOT}`,
-  `../../` kit links, sibling skill links and rule IDs, and plug in the repo's real check and
-  doc paths. For host work read Claude Code `${CLAUDE_PLUGIN_ROOT}/framework/agents/README.md`,
-  otherwise `../../framework/agents/README.md`, then only the selected host profile.
-- **Style (ST-1):** retain a deliberate convention or recommend the language standard; pin
-  formatter/linter versions (SE-3). Separate report-only check and fix commands. Show violation
-  failure without rewriting, targeted fix, idempotent second fix; restore fixtures. No bulk
-  legacy formatting; legacy scope gaps keep ST-1 partial.
-- **Check (CK-1, CK-2, TS-10, TS-12):** wrap existing format/lint/type/test/complexity/security
-  commands without replacing the build system. Configured checks must propagate failures nonzero,
-  never rewrite files, print test discovery/skip counts and fail on unexpected empty discovery.
-  An incremental runner missing checks not yet adopted may exit `0` when all configured checks
-  pass—so daily CI is not blocked—provided it prints an explicit `UNCOVERED / PENDING:` summary
-  (never claim full CK-1 or Level 1 until gaps close; configured security errors/skips still
-  fail). Document the command first and match claims to real results (GR-4).
-- **Guardrails/CI (GR-1 to GR-4, GR-7, CK-8, RV-1):** merge authorized host settings without
-  weakening stricter controls and prove refusals. Build CI around the repo's existing check and
-  journey (SK-1, SK-2). Only for opted-in GR-8 load Claude Code
+- **Instructions (IN-1, IN-3, IN-7, CK-2):** map existing specs/issues, plans, decisions, behavior
+  docs, security and high-risk areas. Update or create `AGENTS.md` (or `CONTRIBUTING.md`) from
+  `templates/AGENTS.md` as a checklist—omit unbuilt sections, replace `<... path>` with real paths,
+  put the check command first, use plain English without rule IDs, and keep it self-contained.
+  Link `CLAUDE.md`/`GEMINI.md` to `@AGENTS.md` where used. Enforce line budgets (`<=200` root,
+  `<=150` nested) **in the check command (IN-3)**. Inline exported `spec`/`review` playbooks in
+  `.agents/skills/` or `docs/agents/` cleanly (strip `${CLAUDE_PLUGIN_ROOT}`, `../../`, sibling
+  links and rule IDs). For host work read Claude Code
+  `${CLAUDE_PLUGIN_ROOT}/framework/agents/README.md`, otherwise `../../framework/agents/README.md`,
+  then the selected host profile.
+- **Style (ST-1, SE-3):** keep a deliberate convention or default to the language standard; pin
+  formatter/linter versions in the repo's manifest. Separate report-only check and fix commands.
+  Prove violation failure without rewriting, targeted fix and idempotent second fix; restore
+  fixtures. No bulk legacy formatting; unscoped legacy code keeps ST-1 partial.
+- **Maintainability limits (MT-2):** wire function complexity, file/module size and duplication
+  checks into the check command. For legacy violations, propose a narrow reviewed baseline
+  (`docs/maintainability.md` or existing doc: findings, reason, reviewer, review condition) so
+  new/worsening code fails without bulk cleanup. Never waive failing tests (TS-4) or security.
+- **Security scanners (SE-2):** wire secrets, static-analysis and dependency scanners into the
+  check and CI. Errors, skips or stale advisories must fail or surface as gaps—never pass clean.
+  Exercise a planted fixture per scanner and restore it.
+- **One check command & CI (CK-1, CK-2, TS-10, TS-12):** wrap format, lint, type, complexity/size/
+  duplication, security, instruction line-budget and isolated test (TS-10) commands without
+  replacing the build system. Propagate failures nonzero, never rewrite files, print test
+  discovery/skip counts and fail on unexpected empty discovery (TS-12). Wire CI to run this
+  **same** command (CK-1). Only when the user defers gates in a partial increment may the runner
+  exit `0` with an explicit `UNCOVERED / PENDING:` summary—never claim full CK-1 or Level 1 while
+  gaps remain (configured security errors/skips still fail). Match claims to results (GR-4).
+- **Guardrails & Level 2 CI/skeleton (GR-1 to GR-4, GR-7, CK-8, RV-1, SK-1, SK-2):** merge
+  authorized host action settings without weakening stricter controls and prove refusals. Ensure
+  fresh-clone bootstrap (SK-1), a representative E2E test (SK-2) and CI running the check from
+  committed state (CK-8). Only for opted-in GR-8 load Claude Code
   `${CLAUDE_PLUGIN_ROOT}/framework/agents/completion.md`, otherwise
   `../../framework/agents/completion.md`; no Stop adapter ships in 0.6/0.7.
-- **Current behavior (IN-5):** reuse an existing README/area doc or `templates/current-behavior.md`.
-  Link it in `AGENTS.md`; cite sources/tests, revision/patch and gaps without inventing deployment.
-- **Routing (`WK-7`, `MS-5`) when requested or multi-model/local-LLM work is active:**
-  1. Inventory available models, hosts (`Claude Code`, `Codex`, `Grok`, `Gemini`, local LLMs),
-     accounts/quotas and data confidentiality boundaries (`docs/security.md` if sensitive; mark
-     paths barred from cloud providers). Launch no model or account probes.
-  2. Verify each code-writing or reviewing host discovers the repo's self-contained `AGENTS.md`
-     and can run the check command (`CK-1`); mark chat-only or weaker local models explicitly
-     as `spec/review-only` or `search/draft-only`.
-  3. Add `docs/model-routing.md` from `templates/model-routing.md` (or a `## Model routing`
-     section in `AGENTS.md`), add a brief routing pointer in `AGENTS.md` and an optional
-     `Models (spec / tests / code / review)` line in the PR/plan template.
-  4. Prove one cross-model fresh-context handoff (Model A implements, fresh Model B reviews
-     criteria + diff + real check output) and record both models without external kit installs.
-- **Other gaps & legacy baseline:** use Check rows for MT-1, MT-2, AR-1, AR-3, AR-6, TS-3,
-  DC-1 to DC-3. Propose narrow reviewed maintainability baselines where legacy violations exist
-  (never waiving failing tests per TS-4 or security findings); create new records only when
-  existing repo docs have no home for them.
+- **Current behavior (IN-5):** reuse an existing README/area doc or `templates/current-behavior.md`;
+  link from `AGENTS.md`, citing sources/tests, revision/patch and gaps without inventing deployment.
+- **Routing (WK-7, MS-5) if multi-model/local-LLM work applies:** inventory models, hosts, roles
+  and allowed providers/local-only paths (no probes; budgets optional). Check coding/reviewing
+  hosts read `AGENTS.md` and run `CK-1`; limit weak/chat-only hosts. Write `docs/model-routing.md`
+  (`templates/model-routing.md`), add a short model-name-free pre-flight spec/review mismatch
+  pointer in root `AGENTS.md` and a PR/plan models line, and prove one cross-model handoff.
+- **Level 3+ & other gaps:** use Check rows for MT-1, MT-3, AR-1, AR-3, AR-6, TS-3, DC-1 to DC-3;
+  create records only when existing repo docs lack a home.
 
-## 3. Prove, record and resume
+## 3. Prove, record and report what remains
 
-Run checks before/after; distinguish fixtures, pre-existing failures, skips and unavailable
-services. For new/changed checks, exercise representative nonzero failures showing location,
-constraint and fix (CK-4), then show correction passes and restore fixtures. For structural
-checks in scope, save available before/after metrics (MS-1) in the existing maintainability
-record or `templates/maintainability.md` without expanding a style increment into an audit.
-
-Record the increment in the repo's **existing** plan, tracker or PR notes (WK-2)—create
-`docs/agent804-adoption.md` from `templates/adoption.md` only if no tracking home exists or the
-owner wants one. Keep downstream files free of Agent804 jargon when preferred. Agree the next
-increment (GR-7), use `assess` for a full score, and never commit/push/deploy without instruction.
+1. **Prove:** run checks before/after; separate fixtures, pre-existing failures, skips and
+   unavailable services. Exercise representative nonzero failures per new/changed check showing
+   location, constraint and fix (CK-4), show correction passes and restore fixtures. Save
+   before/after structural metrics (MS-1) in the maintainability record when in scope.
+2. **Record:** update the repo's **existing** plan, tracker or PR notes (WK-2)—create
+   `docs/agent804-adoption.md` from `templates/adoption.md` only if no tracking home exists or the
+   owner wants one. Keep downstream files free of Agent804 jargon when preferred.
+3. **Report (plain English, no rule IDs unless requested):**
+   - **Done & proven:** changes made and real check/fixture evidence (distinguishing exercised
+     checks from unverified controls like CI runs or branch protection).
+   - **Standing vs. destination:** whether all practices for this level are now in place (or still
+     incomplete) alongside the project's target level and triggered modules (`assess` gives a
+     formal audit score).
+   - **Remaining gaps:** every missing, partial or unverified protection still blocking the current
+     or next level, plus urgent risks—never stop without stating what else remains.
+   - **Next step:** propose the concrete next milestone (finishing remaining blockers or advancing
+     to the next level) and ask to confirm (GR-7). Never commit, push, deploy or migrate unasked.

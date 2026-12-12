@@ -11,6 +11,26 @@ in the one that wrote the change. If you inherited the author's conversation or 
 say so in the report: it limits the review. Write to the user in plain English—never show naked
 rule IDs.
 
+## Pre-flight routing check (multi-model repos only)
+
+Skip this check when no `docs/model-routing.md` exists (single-model separate contexts stay
+sufficient). When `docs/model-routing.md` exists, before performing the review check the
+recorded author model (from the plan, PR or handoff) and your active model/host—plus effort only
+when directly observable in runtime context (never guess hidden identity or effort)—against the
+review role and pairing rules (`WK-7`). Pause before reviewing if any of these holds: (a) your
+active model is outside the allowed reviewer role/pairing for the recorded author, (b) your
+active model is the same model that wrote the implementation, (c) the author model was never
+recorded (including small pre-PR changes with no plan file yet, so the developer can name the
+author or exempt in one reply without needing a plan file), (d) your active model/host cannot be
+verified from runtime context (report unknown), or (e) your observable effort does not match the
+recorded requirement. Stop with a short note naming your active model/host (or unknown), the
+review role, the recorded author (or unrecorded) and the assigned reviewer(s)/effort; ask
+whether to continue or move the work, and wait for explicit human consent (GR-7). An explicit
+exemption applies only to this review, is recorded in the plan or PR alongside actual models
+used, and never edits or rewrites `docs/model-routing.md`. Never launch another model/host,
+change accounts/settings, ask for credentials, probe paid APIs or send code to an unapproved
+provider.
+
 ## Steps
 
 1. **Get the change**: the diff against the base branch, plus uncommitted and untracked files,
@@ -71,8 +91,9 @@ Findings, most serious first: `path:line`, what breaks, who sees what (a concret
 - what you could not check, and why;
 - what still needs a person: this review is not the human review before merge (RV-1), and it
   never approves a deployment;
-- reviewer model/host (if known) and whether it differs from the author when multi-model
-  routing applies (`WK-7`; cross-model agreement is not human approval);
+- reviewer model/host (or unknown), recorded author model (or unrecorded), any per-task routing
+  exemption, and whether reviewer differs from author when multi-model routing applies (`WK-7`;
+  cross-model agreement is not human approval);
 - one line listing what was checked and found clean.
 
 If nothing survives verification, say so plainly.

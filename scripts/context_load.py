@@ -126,7 +126,8 @@ def build_report(root: Path, host: str = "codex") -> dict:
         ),
         "check-adoption": (
             whole("skills/adopt/SKILL.md")
-            + [(levels, "How much a project needs"), (modules, "The modules")]
+            + [(levels, "Practices behind the level"), (levels, "How much a project needs"),
+               (modules, "The modules")]
             + [(rules, f"rule:{rule}") for rule in
                ("CK-1", "CK-2", "CK-8", "ST-1", "MT-2", "SE-2", "TS-1", "TS-4", "TS-10", "TS-12",
                 "GR-1", "GR-3", "GR-4", "GR-7")],

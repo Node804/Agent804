@@ -46,8 +46,9 @@ creating a competing backlog. Omit sections that add nothing for this work.
   an experiment is not a completed feature. Block dependants on unresolved prerequisites.
 - Name the responsible session/person where known; otherwise say unassigned. When
   `docs/model-routing.md` exists, note each handoff's target tier/model, local-only data
-  boundaries and actual model used per role (WK-7). State shared contracts and when combined
-  changes must be checked, including the full journey at the end.
+  boundaries, recorded author model for review, and actual model used per role plus any per-task
+  routing exemption (WK-7). State shared contracts and when combined changes must be checked,
+  including the full journey at the end.
 - Each implementation handoff carries criterion IDs, files/revision or patch, independent
   acceptance tests and actual red evidence (TS-3, TS-9); `spec` owns that test-writing flow.
   After implementation, retain green/full-check evidence and fresh-context `review` findings.

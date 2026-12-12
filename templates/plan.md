@@ -41,6 +41,7 @@ result. A summary is not evidence that something ran. -->
 - Red: <command and the failure, before the code>
 - Green: <command and result, after>
 - Full check: <command; tests found, run and skipped>
+- Models (spec / tests / code / review, when multi-model routing applies; include any routing exemption):
 
 ## Decisions made while building
 
